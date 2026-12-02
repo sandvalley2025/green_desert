@@ -1,0 +1,79 @@
+import { z } from "zod";
+import { Media } from "./media.model.js";
+import { asyncHandler } from "../../utils/asyncHandler.js";
+import { badRequest, notFound, ApiError } from "../../utils/ApiError.js";
+import { processImage, removeFiles } from "../../utils/image.js";
+import { findUsage } from "./usage.js";
+import { revalidateFrontend } from "../../utils/revalidate.js";
+import { zL } from "../../utils/schemas.js";
+
+export const altSchema = z.object({ alt: zL(300) });
+
+export const list = asyncHandler(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const limit = Math.min(60, Math.max(1, parseInt(req.query.limit) || 24));
+  const q = String(req.query.q || "").trim();
+  const filter = q
+    ? { $or: [{ originalName: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") }, { "alt.ar": new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") }, { "alt.en": new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") }] }
+    : {};
+  const [items, total] = await Promise.all([
+    Media.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
+    Media.countDocuments(filter),
+  ]);
+  res.json({ items, total, page, pages: Math.ceil(total / limit) });
+});
+
+export const upload = asyncHandler(async (req, res) => {
+  const files = req.files || [];
+  if (!files.length) throw badRequest("No file uploaded");
+  let alt = {};
+  try {
+    alt = req.body.alt ? JSON.parse(req.body.alt) : {};
+  } catch {
+    /* ignore */
+  }
+  const created = [];
+  for (const f of files) {
+    const data = await processImage(f.buffer, f.originalname);
+    const doc = await Media.create({ ...data, alt: { ar: alt.ar || "", en: alt.en || "" } });
+    created.push(doc);
+  }
+  res.status(201).json({ items: created });
+});
+
+export const updateAlt = asyncHandler(async (req, res) => {
+  const doc = await Media.findById(req.params.id);
+  if (!doc) throw notFound("Image not found");
+  doc.alt = { ar: req.body.alt.ar ?? doc.alt.ar, en: req.body.alt.en ?? doc.alt.en };
+  await doc.save();
+  revalidateFrontend(["site", "articles"]);
+  res.json({ item: doc });
+});
+
+// Replace the image behind the same id so every place that uses it updates automatically.
+export const replace = asyncHandler(async (req, res) => {
+  const doc = await Media.findById(req.params.id);
+  if (!doc) throw notFound("Image not found");
+  if (!req.file) throw badRequest("No file uploaded");
+  const data = await processImage(req.file.buffer, req.file.originalname);
+  const old = doc.files.map((f) => ({ key: f.key }));
+  Object.assign(doc, { ...data });
+  await doc.save();
+  await removeFiles(old);
+  revalidateFrontend(["site", "articles"]);
+  res.json({ item: doc });
+});
+
+export const usage = asyncHandler(async (req, res) => {
+  res.json({ usage: await findUsage(req.params.id) });
+});
+
+export const remove = asyncHandler(async (req, res) => {
+  const doc = await Media.findById(req.params.id);
+  if (!doc) throw notFound("Image not found");
+  const used = await findUsage(doc._id);
+  if (used.length) throw new ApiError(409, "This image is in use and cannot be deleted", { usage: used });
+  await removeFiles(doc.files);
+  await doc.deleteOne();
+  res.json({ ok: true });
+});

@@ -1,0 +1,8 @@
+import HomeView from "./HomeView";
+
+// Client-rendered behind auth: opt out of instant-navigation validation (see ../layout.js).
+export const instant = false;
+
+export default function Page() {
+  return <HomeView />;
+}

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ---------- Green Desert design tokens (from the reference design) ---------- */
+@theme inline {
+  --color-cream: #f8f6f2;
+  --color-sand: #f0ede8;
+  --color-leaf: #84b547;
+  --color-leaf-dark: #6fa533;
+  --color-leaf-text: #5e9a2b;
+  --color-forest: #2d5a22;
+  --color-forest-deep: #1f3a19;
+  --color-ink-green: #10260c;
+  --color-pale: #e4eed2;
+  --color-sage: #b1c58e;
+  --color-mist: #f1f4ea;
+  --color-line: #dde3cf;
+  --color-body-muted: #3f4a38;
+  --color-soft: #6a7160;
+
+  --font-heading: var(--font-alexandria), "Alexandria", Tahoma, sans-serif;
+  --font-sans: var(--font-plex), "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* room for the pinned header (StickyHeader) */
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: #111;
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #84b547;
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* nav underline that grows from the reading-start edge, like the reference */
+.gd-nav {
+  position: relative;
+}
+.gd-nav::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: #84b547;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+[dir="ltr"] .gd-nav::after {
+  transform-origin: left;
+}
+.gd-nav:hover::after,
+.gd-nav[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.gd-btn {
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.gd-btn:hover {
+  background: #84b547 !important;
+  color: #fff !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

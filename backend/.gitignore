@@ -1,0 +1,32 @@
+# Green Desert API (Express + MongoDB)
+
+# dependencies
+/node_modules
+
+# environment — secrets (JWT, Mongo URI, encryption key, admin password); keep only the example
+.env
+.env.*
+!.env.example
+
+# processed images written by the API (WebP variants) are committed for the first push, because the
+# database's Media docs point to them. To stop tracking them later: uncomment the next line and run
+# `git rm -r --cached uploads`.
+# /uploads/
+
+# logs & runtime
+logs/
+*.log
+npm-debug.log*
+pids/
+*.pid
+
+# tests / coverage
+/coverage
+.nyc_output/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

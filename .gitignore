@@ -1,0 +1,59 @@
+# Green Desert — repository root
+# frontend/ and backend/ have their own .gitignore for app-specific files; this covers everything shared.
+
+# ---- dependencies ----
+node_modules/
+
+# ---- secrets / environment (only the documented examples are committed) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- build output & caches ----
+.next/
+out/
+build/
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# ---- user uploads: committed for the first push (the DB's Media docs point to these files).
+# To stop tracking them later: uncomment the next line and run `git rm -r --cached backend/uploads`.
+# backend/uploads/
+
+# ---- logs ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# ---- editors / tools ----
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.claude/settings.local.json
+graphify-out/
+
+# ---- local scratch notes (error pastes for the assistant) ----
+prompet.md
+
+docs
+CLAUDE.md
+sprint
+green-desert-website

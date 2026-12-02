@@ -1,0 +1,293 @@
+// Content from the reference design (Arabic) + English translations.
+// Images are referenced by file name inside green-desert-website/images.
+
+export const IMAGES = {
+  "logo.png": { ar: "شعار جرين ديزرت", en: "Green Desert logo" },
+  "hero.jpg": { ar: "حقل زراعي", en: "Farm field" },
+  "tractor.jpg": { ar: "جرار في الحقل", en: "Tractor in the field" },
+  "cuc_flower.jpg": { ar: "زهرة خيار", en: "Cucumber flower" },
+  "cuc_small.jpg": { ar: "ثمار خيار صغيرة", en: "Young cucumbers" },
+  "cuc_leaves.jpg": { ar: "نباتات خيار", en: "Cucumber plants" },
+  "tomato_blur.jpg": { ar: "طماطم", en: "Tomatoes" },
+  "tomato_aisle.jpg": { ar: "صوبة طماطم", en: "Tomato greenhouse aisle" },
+  "tomato_cherry.jpg": { ar: "طماطم كرزية", en: "Cherry tomatoes" },
+  "pepper_red_plant.jpg": { ar: "نبات فلفل أحمر", en: "Red pepper plant" },
+  "pepper_pile.jpg": { ar: "فلفل ملون", en: "Pile of colored peppers" },
+  "pepper_green_plant.jpg": { ar: "نبات فلفل أخضر", en: "Green pepper plant" },
+  "pepper_green_close.jpg": { ar: "ثمار فلفل أخضر", en: "Green peppers close-up" },
+  "melon_field.jpg": { ar: "حقل كانتالوب", en: "Melon field" },
+  "cantaloupe_land.jpg": { ar: "كانتالوب في الأرض", en: "Cantaloupe on the ground" },
+  "cantaloupe_round.jpg": { ar: "ثمار كانتالوب", en: "Round cantaloupes" },
+  "squash_flower.jpg": { ar: "زهرة كوسة", en: "Squash flower" },
+  "squash_bud.jpg": { ar: "برعم كوسة", en: "Squash bud" },
+  "calf.jpg": { ar: "عجل", en: "Calf" },
+  "chicken.jpg": { ar: "دجاج", en: "Chicken" },
+  "ags_logo.png": { ar: "شعار أمريكان جينتيك سيد", en: "American Genetic Seed logo" },
+  "bayer_logo.png": { ar: "شعار باير", en: "Bayer logo" },
+  "hm_logo.png": { ar: "شعار HM.CLAUSE", en: "HM.CLAUSE logo" },
+};
+
+const l = (ar, en) => ({ ar, en });
+
+export const CROPS = [
+  { key: "cucumber", badge: "cucumber", image: "cuc_flower.jpg", name: l("خيار", "Cucumber"), desc: l("سبعة أصناف خيار بين الهجين المحمي والحقل المفتوح، بإنتاجية عالية وتحمّل للأمراض.", "Seven cucumber varieties, from protected hybrids to open field, with high yield and disease tolerance.") },
+  { key: "tomato", badge: "tomato", image: "tomato_blur.jpg", name: l("طماطم", "Tomato"), desc: l("صنفان من الطماطم بثمار حمراء صلبة تتحمل النقل.", "Two tomato varieties with firm red fruit that withstands transport.") },
+  { key: "pepper", badge: "pepper", image: "pepper_red_plant.jpg", name: l("فلفل", "Pepper"), desc: l("فلفل ملون بثمار متجانسة، مناسب للسوق المحلي والتصدير.", "Colored peppers with uniform fruit, suited to local and export markets.") },
+  { key: "melon", badge: "melon", image: "melon_field.jpg", name: l("كانتالوب وشمام", "Cantaloupe & Melon"), desc: l("كانتالوب وشمام بحلاوة عالية وصلابة تتحمل الشحن.", "Cantaloupe and melon with high sweetness and firmness for shipping.") },
+  { key: "squash", badge: "squash", image: "squash_flower.jpg", name: l("كوسة", "Squash"), desc: l("صنف كوسة بإنتاجية عالية واستمرارية في الجمع.", "A squash variety with high yield and continuous harvest.") },
+];
+
+const T = (ar, en) => l(ar, en);
+
+export const VARIETIES = [
+  // ---- cucumber ----
+  { crop: "cucumber", image: "cuc_flower.jpg", name: l("أوركيد", "Orchid"), company: "HM.CLAUSE",
+    traits: [T("إنتاجية عالية", "High yield"), T("ثبات في العقد", "Stable fruit set"), T("تحمّل للأمراض", "Disease tolerance")],
+    desc: l("ثمار متناسقة بمظهر جذاب، وإنتاجية عالية وثبات في العقد. يتحمل الأمراض والظروف الصعبة، فيناسب أكثر من عروة.", "Uniform, attractive fruit with high yield and stable fruit set. Tolerates diseases and tough conditions, so it suits more than one season."),
+    season: l("ربيعي، صيفي، خريفي، وشتوي تحت الأنفاق", "Spring, summer, autumn, and winter under tunnels") },
+  { crop: "cucumber", image: "cuc_small.jpg", name: l("جواد", "Jawad"), company: "Infinity Seeds",
+    traits: [T("عقد غزير", "Abundant fruit set"), T("ثمار 16–18 سم", "16–18 cm fruit"), T("إنتاج ممتد", "Long production")],
+    desc: l("نمو خضري قوي وسلاميات قصيرة، مع عقد غزير ونسبة أزهار مؤنثة ممتازة. ثماره من 16 إلى 18 سم بلون أخضر لامع، وفترة إنتاجه ممتدة.", "Strong vegetative growth with short internodes, abundant fruit set and an excellent share of female flowers. Fruit is 16–18 cm, glossy green, with a long production period."),
+    season: l("ربيعي وخريفي، وشتوي تحت الأنفاق", "Spring and autumn, and winter under tunnels") },
+  { crop: "cucumber", image: "cuc_leaves.jpg", name: l("تورنيدو F1", "Tornado F1"), company: "American Genetic Seed",
+    traits: [T("أزهار مؤنثة عالية", "High female flowers"), T("إنتاجية عالية", "High yield"), T("تحمّل فطري", "Fungal tolerance")],
+    desc: l("نبات قوي وغزير التفريع بنسبة عالية من الأزهار المؤنثة. إنتاجيته عالية وثماره ممتازة تسويقيًا، مع تحمّل للأمراض الفطرية.", "A strong, well-branched plant with a high share of female flowers. High yield and excellent marketable fruit, with tolerance to fungal diseases."),
+    season: l("ربيعي، صيفي، خريفي", "Spring, summer, autumn") },
+  { crop: "cucumber", image: "cuc_flower.jpg", name: l("ميجا صن", "Mega Sun"), company: "American Genetic Seed",
+    traits: [T("تحمّل للحرارة", "Heat tolerance"), T("2–3 ثمار بالعقدة", "2–3 fruits per node"), T("ثمار متجانسة", "Uniform fruit")],
+    desc: l("نبات مفتوح متوسط القوة بثمرتين إلى ثلاث في العقدة. ثماره من 15 إلى 17 سم خضراء داكنة متجانسة، ويتحمل الحرارة العالية. متحمل للبياض الدقيقي وتجعد أوراق الخيار وموزاييك الخيار وموزاييك الكوسة واصفرار وتبقع الأوراق.", "An open, medium-vigor plant with two to three fruits per node. Fruit is 15–17 cm, dark green and uniform, and the plant tolerates high heat. Tolerant to powdery mildew, cucumber leaf curl, cucumber and squash mosaic, and leaf yellowing and spotting."),
+    season: l("صيفي، ربيعي متأخر، خريفي مبكر", "Summer, late spring, early autumn") },
+  { crop: "cucumber", image: "cuc_small.jpg", name: l("باجيرو", "Bagiro"), company: "Infinity Seeds",
+    traits: [T("للحقل المفتوح", "Open field"), T("نضج مبكر", "Early maturity"), T("مقاوم WMV وCMV", "WMV & CMV resistant")],
+    desc: l("مناسب للحقل المفتوح، نبات مبكر وسريع الإنتاج بتفريع غزير وسلاميات قصيرة ونسبة عالية من الأزهار المؤنثة. ثماره من 16 إلى 18 سم خضراء جذابة، ومقاوم لفيروسي WMV وCMV.", "Suited to open field. An early, fast-producing plant with abundant branching, short internodes and many female flowers. Fruit is 16–18 cm and attractive green, resistant to WMV and CMV viruses."),
+    season: l("خريفي، ربيعي، صيفي مبكر", "Autumn, spring, early summer") },
+  { crop: "cucumber", image: "cuc_leaves.jpg", name: l("033 (خيار أرضي)", "033 (Ground cucumber)"), company: "American Genetic Seed",
+    traits: [T("نضج مبكر", "Early maturity"), T("إنتاج مستمر", "Continuous production"), T("صلابة عالية", "High firmness")],
+    desc: l("نبات قوي عالي التفرع ينضج مبكرًا ويعطي إنتاجًا مستمرًا. ثماره أسطوانية خضراء غامقة متوسطة الحجم، بأضلاع خفيفة وصلابة عالية وتجانس واضح.", "A strong, highly branched plant that matures early and produces continuously. Fruit is cylindrical, dark green and medium-sized, lightly ribbed, very firm and clearly uniform."),
+    season: l("ربيعي، خريفي", "Spring, autumn") },
+  { crop: "cucumber", image: "cuc_flower.jpg", name: l("أوفيسر F1", "Officer F1"), company: "HM.CLAUSE",
+    traits: [T("إنتاجية مستمرة", "Continuous yield"), T("ثمار متجانسة", "Uniform fruit"), T("من أول جمعة", "From the first pick")],
+    desc: l("إنتاجية عالية ومستمرة وثمار متجانسة بمواصفات تسويقية ممتازة. محصول قوي ومتجانس من أول جمعة حتى آخر الموسم.", "High, continuous yield and uniform fruit with excellent market quality. A strong, even crop from the first pick to the end of the season."),
+    season: l("ربيعي، خريفي، شتوي", "Spring, autumn, winter") },
+  // ---- tomato ----
+  { crop: "tomato", image: "tomato_blur.jpg", name: l("ريحانة", "Rayhana"), company: "HM.CLAUSE",
+    traits: [T("عقد حراري قوي", "Strong heat set"), T("تحمّل TYLCV", "TYLCV tolerance"), T("ثمار صلبة", "Firm fruit")],
+    desc: l("إنتاجية عالية ولون أحمر جذاب وصلابة تتحمل النقل، مع عقد حراري قوي. يتحمل فيروس TYLCV والبياض الدقيقي وأعفان التربة، ومجموعه الخضري القوي يغطي الثمار.", "High yield, attractive red color and firmness that withstands transport, with strong fruit set in heat. Tolerates TYLCV, powdery mildew and soil rots, and its strong foliage covers the fruit."),
+    season: l("صيفي متأخر وخريفي مبكر", "Late summer and early autumn") },
+  { crop: "tomato", image: "tomato_aisle.jpg", name: l("روان", "Rawan"), company: "HM.CLAUSE", note: l("جرين ديزرت الوكيل الحصري", "Green Desert is the exclusive agent"),
+    traits: [T("ثبات في الإنتاج", "Stable yield"), T("صلابة للنقل", "Firm for transport"), T("مقاومة للأمراض", "Disease resistance")],
+    desc: l("ثبات في الإنتاج ولون يرضي السوق، وصلابة تتحمل النقل ومقاومة للأمراض.", "Stable production, market-pleasing color, firmness for transport and disease resistance."),
+    season: l("ربيعي", "Spring") },
+  // ---- pepper ----
+  { crop: "pepper", image: "pepper_red_plant.jpg", name: l("ثاروان", "Tharwan"), company: "HM.CLAUSE", color: l("أحمر", "Red"),
+    traits: [T("أحمر قوي", "Strong red"), T("عقد مع البرودة", "Sets in the cold"), T("محلي وتصدير", "Local & export")],
+    desc: l("لون أحمر قوي وعقد ممتاز مع البرودة. ثماره متوسطة الحجم عالية الجودة، ومناسب للسوق المحلي والتصدير.", "Strong red color and excellent fruit set in cold weather. Medium-sized, high-quality fruit, suited to local and export markets."),
+    season: l("خريفي وشتوي، مع مرونة في الزراعة المبكرة أو المتأخرة", "Autumn and winter, flexible for early or late planting") },
+  { crop: "pepper", image: "pepper_pile.jpg", name: l("صافرون", "Safron"), company: "HM.CLAUSE", color: l("أصفر ليموني", "Lemon yellow"),
+    traits: [T("تبكير", "Early"), T("جدار سميك", "Thick wall"), T("محلي وتصدير", "Local & export")],
+    desc: l("تبكير وإنتاجية عالية وجدار ثمرة سميك، وثمار متجانسة وعقد ممتاز. مناسب للزراعة في الصوب وللأسواق المحلية والتصديرية.", "Early, high yield and thick fruit walls, with uniform fruit and excellent set. Suited to greenhouse growing and to local and export markets."),
+    season: l("خريفي وشتوي", "Autumn and winter") },
+  // ---- melon ----
+  { crop: "melon", image: "melon_field.jpg", name: l("كنتالوب كاسيو 61", "Cantaloupe Cassio 61"), company: "HM.CLAUSE",
+    traits: [T("سكر عالٍ", "High sugar"), T("قشرة شبكية", "Netted skin"), T("يتحمل البرودة", "Cold tolerant")],
+    desc: l("نمو خضري قوي وتغطية ممتازة للثمار، وإنتاج وفير حتى في الأجواء الباردة. قشرة ذهبية شبكية وصلابة عالية تتحمل التداول، وطعم مميز ونسبة سكر عالية.", "Strong vegetative growth with excellent fruit cover and abundant production even in cool weather. Golden netted skin, high firmness for handling, outstanding taste and high sugar."),
+    season: l("خريفي متأخر، شتوي", "Late autumn, winter") },
+  { crop: "melon", image: "cantaloupe_land.jpg", name: l("مريهان", "Merihan"), company: "HM.CLAUSE", badge: l("جديد", "New"),
+    traits: [T("سكر عالٍ", "High sugar"), T("ثمار شبكية", "Netted fruit"), T("شحن لمسافات طويلة", "Long-distance shipping")],
+    desc: l("نبات قوي بعقد ممتاز وإنتاجية وفيرة ونسبة سكر عالية. ثماره شبكية منتظمة بلون جذاب وصلابة تتحمل الشحن لمسافات طويلة، ويُسوّق بأعلى سعر في الأسواق.", "A strong plant with excellent set, abundant yield and high sugar. Uniform netted fruit with attractive color and firmness for long-distance shipping, earning top market prices."),
+    season: l("ربيعي، صيفي، شتوي", "Spring, summer, winter") },
+  // ---- squash ----
+  { crop: "squash", image: "squash_bud.jpg", name: l("تفيدة", "Tafida"), company: "Yara Zaden",
+    traits: [T("استمرارية في الجمع", "Continuous harvest"), T("ثمار 14–16 سم", "14–16 cm fruit"), T("تحمّل للفيروسات", "Virus tolerance")],
+    desc: l("إنتاجية عالية واستمرارية في الجمع. ثماره أسطوانية خضراء جذابة بطول مثالي من 14 إلى 16 سم، وتحمله عالٍ للأمراض الفيروسية.", "High yield and continuous harvest. Fruit is cylindrical, attractive green, an ideal 14–16 cm long, with high tolerance to viral diseases."),
+    season: l("ربيعي، خريفي، شتوي", "Spring, autumn, winter") },
+];
+
+export const PARTNERS = [
+  { name: "Bayer", logo: "bayer_logo.png", logoHeight: 150 },
+  { name: "HM.CLAUSE", logo: "hm_logo.png", logoHeight: 46 },
+  { name: "American Genetic Seed", logo: "ags_logo.png", logoHeight: 150 },
+];
+
+export const BRANCHES = [
+  { city: l("المنيا", "Minya"), main: true, address: l("مدينة العدوة - طريق نزلة رمضان", "Al-Adwa City – Nazlet Ramadan Road"), phones: ["010 6553 2773"] },
+  { city: l("المنوفية", "Menoufia"), main: false, address: l("مدينة السادات - المنطقة العشرين", "Sadat City – 20th District"), phones: ["010 9777 6437"] },
+  { city: l("القاهرة", "Cairo"), main: false, address: l("أبراج سما، طريق الدائري - المعادي", "Sama Towers, Ring Road – Maadi"), phones: ["02 2723 4222"] },
+];
+
+const H = (ar, en) => ({ type: "h", text: l(ar, en) });
+const P = (ar, en) => ({ type: "p", text: l(ar, en) });
+const LI = (ar, en) => ({ type: "li", text: l(ar, en) });
+const IMG = (image, ar, en) => ({ type: "img", image, caption: l(ar, en) });
+const GAL = (a, b, ar, en) => ({ type: "gal", images: [a, b], caption: l(ar, en) });
+const TIP = (ar, en) => ({ type: "tip", text: l(ar, en) });
+
+export const ARTICLES = [
+  { slug: "cucumber-planting-seasons", publishedAt: "2026-11-12", readMinutes: 5, cover: "cuc_flower.jpg", coverPos: "center",
+    tag: l("خيار", "Cucumber"), title: l("مواعيد زراعة الخيار وأنسب العروات", "Cucumber planting dates and the best seasons"),
+    excerpt: l("متى تزرع الخيار في كل عروة، وكيف تضمن إنباتًا متجانسًا من أول أسبوع.", "When to plant cucumbers in each season, and how to get even germination from the first week."),
+    intro: l("اختيار موعد الزراعة المناسب يحدد نصف نجاح محصول الخيار. الخيار حساس للحرارة، وأي خطأ في التوقيت يظهر مباشرة في العقد والحجم والإنتاج. في هذا المقال نلخص العروات الأساسية في مصر وما يناسب كل منها.", "Choosing the right planting date decides half the success of a cucumber crop. Cucumber is sensitive to heat, and any timing mistake shows directly in fruit set, size and yield. This article summarizes the main seasons in Egypt and what suits each one."),
+    blocks: [
+      H("العروات الأساسية للخيار", "The main cucumber seasons"),
+      P("تنقسم الزراعة عادة إلى ثلاث عروات رئيسية. العروة الصيفي تُزرع من فبراير إلى مارس وتعطي الإنتاج في الربيع وأول الصيف. العروة النيلي تُزرع من يوليو إلى أغسطس وتُحصد في الخريف. أما العروة الشتوي فتكون داخل الصوب والأنفاق، وتُزرع من سبتمبر إلى أكتوبر.", "Planting is usually divided into three main seasons. The summer season is sown from February to March and yields in spring and early summer. The Nili season is sown from July to August and harvested in autumn. The winter season is grown in greenhouses and tunnels and sown from September to October."),
+      IMG("cuc_leaves.jpg", "نباتات خيار في مرحلة النمو الخضري", "Cucumber plants in the vegetative stage"),
+      H("الإنبات: أول أسبوع يحدد الموسم", "Germination: the first week decides the season"),
+      P("يحتاج الخيار إلى حرارة تربة بين 25 و30 درجة مئوية ليظهر الإنبات خلال 3 إلى 6 أيام. إذا انخفضت حرارة التربة عن 15 درجة تأخر الإنبات وزادت فرص إصابة البادرات بالأمراض الفطرية.", "Cucumber needs a soil temperature between 25 and 30 °C to germinate within 3 to 6 days. If the soil drops below 15 °C, germination is delayed and seedlings are more likely to catch fungal diseases."),
+      LI("اروِ الأرض قبل الزراعة، وازرع في تربة رطبة وليست مبتلة.", "Irrigate before planting and sow into moist, not soaked, soil."),
+      LI("ضع البذرة على عمق 2 إلى 3 سم.", "Place the seed 2 to 3 cm deep."),
+      LI("تجنب الري الغزير في أول يومين بعد الزراعة.", "Avoid heavy irrigation in the first two days after sowing."),
+      LI("راقب ظهور البادرات، وأعد زراعة الجور الفارغة خلال أسبوع.", "Watch for seedlings and replant empty spots within a week."),
+      GAL("cuc_small.jpg", "cuc_flower.jpg", "من الثمار الصغيرة إلى الإزهار", "From young fruit to flowering"),
+      TIP("المواعيد تقريبية وتختلف حسب المنطقة وطريقة الزراعة. تواصل مع الفريق الفني في أقرب فرع لتحديد الموعد الأنسب لأرضك وللصنف الذي تزرعه.", "Dates are approximate and vary by region and growing method. Contact the technical team at your nearest branch to find the best date for your land and variety."),
+    ] },
+  { slug: "protect-tomatoes-from-fungal-diseases", publishedAt: "2026-11-08", readMinutes: 6, cover: "tomato_aisle.jpg", coverPos: "center",
+    tag: l("طماطم", "Tomato"), title: l("كيف تحمي الطماطم من الأمراض الفطرية", "How to protect tomatoes from fungal diseases"),
+    excerpt: l("خطوات عملية للوقاية من اللفحة والبياض قبل ظهور الأعراض.", "Practical steps to prevent blight and mildew before symptoms appear."),
+    intro: l("الأمراض الفطرية في الطماطم تنتشر بسرعة مع الرطوبة العالية وتذبذب الحرارة. الوقاية أرخص وأسهل بكثير من العلاج، وتبدأ من اختيار الصنف وتنتهي بنظام الري والتهوية.", "Fungal diseases spread quickly in tomatoes with high humidity and fluctuating temperatures. Prevention is far cheaper and easier than treatment, and it starts with choosing the variety and ends with the irrigation and ventilation system."),
+    blocks: [
+      H("ابدأ بالصنف والمشتل", "Start with the variety and the nursery"),
+      P("الأصناف المتحملة للأمراض تقلل عدد مرات الرش وتحمي المحصول في الظروف الصعبة. تأكد أن الشتلات سليمة وخالية من بقع الأوراق قبل الشتل، فالشتلة المصابة تنقل المرض إلى الحقل كله.", "Disease-tolerant varieties reduce the number of sprays and protect the crop in hard conditions. Make sure seedlings are healthy and free of leaf spots before transplanting, because one infected seedling can carry disease to the whole field."),
+      IMG("tomato_cherry.jpg", "ثمار طماطم سليمة قبل النضج", "Healthy tomato fruit before ripening"),
+      H("التهوية والري", "Ventilation and irrigation"),
+      P("ازرع بكثافة مناسبة حتى يصل الهواء بين الصفوف، وأزل الأوراق السفلية الملامسة للأرض. اروِ في الصباح الباكر حتى تجف الأوراق قبل الليل، وتجنب الري بالرش على النباتات داخل الصوب.", "Plant at a suitable density so air reaches between rows, and remove lower leaves touching the soil. Irrigate early in the morning so leaves dry before night, and avoid overhead sprinkling inside greenhouses."),
+      LI("قلّل الرطوبة داخل الصوب بالتهوية صباحًا.", "Reduce greenhouse humidity by ventilating in the morning."),
+      LI("أزل الأوراق المصابة وأخرجها من الحقل.", "Remove infected leaves and take them out of the field."),
+      LI("غيّر موقع الزراعة سنويًا ولا تكرر الطماطم في نفس الأرض.", "Rotate the planting site every year and do not repeat tomatoes in the same soil."),
+      H("الرش الوقائي", "Preventive spraying"),
+      P("ابدأ برنامج الرش الوقائي قبل ظهور الأعراض، وبدّل بين المجموعات الكيميائية حتى لا يكوّن الفطر مقاومة. التزم بالجرعات والفترات الموضحة على العبوة.", "Start a preventive spray program before symptoms appear, and rotate between chemical groups so the fungus does not build resistance. Follow the doses and intervals on the label."),
+      GAL("tomato_blur.jpg", "tomato_cherry.jpg", "متابعة النباتات أسبوعيًا تكشف المشكلة مبكرًا", "Checking plants weekly reveals problems early"),
+      TIP("صوّر أي أعراض غير مألوفة وأرسلها للفريق الفني. التشخيص المبكر يحدد خطة العلاج ويوفر عليك تكلفة الرش.", "Photograph any unusual symptoms and send them to the technical team. Early diagnosis sets the treatment plan and saves you spraying costs."),
+    ] },
+  { slug: "pepper-from-germination-to-first-harvest", publishedAt: "2026-11-02", readMinutes: 6, cover: "pepper_red_plant.jpg", coverPos: "center",
+    tag: l("فلفل", "Pepper"), title: l("الفلفل: من الإنبات إلى أول قطفة", "Pepper: from germination to the first harvest"),
+    excerpt: l("مراحل نمو الفلفل وما يحتاجه النبات في كل مرحلة.", "The growth stages of pepper and what the plant needs at each one."),
+    intro: l("الفلفل محصول بطيء الإنبات نسبيًا ويحتاج عناية في المشتل قبل أن يصل إلى الحقل. فهم المراحل يساعدك على التدخل في الوقت المناسب.", "Pepper is a relatively slow-germinating crop and needs care in the nursery before it reaches the field. Understanding the stages helps you step in at the right time."),
+    blocks: [
+      H("المشتل والإنبات", "Nursery and germination"),
+      P("تحتاج بذور الفلفل إلى حرارة بين 25 و30 درجة مئوية، وتنبت خلال 7 إلى 14 يومًا. استخدم بيئة مشتل نظيفة ورطوبة منتظمة، وتجنب الإفراط في الري حتى لا تظهر أمراض سقوط البادرات.", "Pepper seeds need a temperature between 25 and 30 °C and germinate within 7 to 14 days. Use a clean nursery medium and even moisture, and avoid overwatering so damping-off diseases do not appear."),
+      IMG("pepper_green_close.jpg", "ثمار فلفل أخضر في مرحلة العقد", "Green pepper fruit at the setting stage"),
+      H("الشتل والنمو", "Transplanting and growth"),
+      P("تُشتل الشتلات بعد نحو 5 إلى 6 أسابيع من الزراعة، عندما تصل إلى 5 أو 6 أوراق حقيقية. حافظ على انتظام الري والتسميد الأزوتي في بداية النمو، ثم زد البوتاسيوم عند بدء العقد.", "Seedlings are transplanted about 5 to 6 weeks after sowing, when they reach 5 or 6 true leaves. Keep irrigation regular and use nitrogen fertilizer early on, then increase potassium when fruit set begins."),
+      LI("اشتل في المساء أو في جو معتدل.", "Transplant in the evening or in mild weather."),
+      LI("ثبّت النباتات بالسند عند الحاجة.", "Support plants with stakes when needed."),
+      LI("تجنب الإجهاد المائي أثناء الإزهار حتى لا تسقط الأزهار.", "Avoid water stress during flowering so flowers do not drop."),
+      GAL("pepper_green_plant.jpg", "pepper_pile.jpg", "من النبات إلى العبوة", "From the plant to the crate"),
+      H("أول قطفة", "The first harvest"),
+      P("تبدأ القطفة الأولى بعد حوالي 65 إلى 80 يومًا من الشتل حسب الصنف والعروة. القطف المنتظم يحفّز النبات على عقد ثمار جديدة ويحافظ على جودة الثمار.", "The first picking starts about 65 to 80 days after transplanting, depending on variety and season. Regular picking encourages new fruit set and keeps fruit quality high."),
+      TIP("اختيار الصنف المناسب لعروتك يوفّر عليك كثيرًا من المشاكل لاحقًا. اسأل الفريق الفني عن أنسب صنف لموعد زراعتك.", "Choosing the right variety for your season saves you many problems later. Ask the technical team for the best variety for your planting date."),
+    ] },
+  { slug: "melon-season-and-sweetness", publishedAt: "2026-10-25", readMinutes: 6, cover: "melon_field.jpg", coverPos: "center",
+    tag: l("كانتالوب وشمام", "Cantaloupe & Melon"), title: l("الكانتالوب والشمام: العروة المناسبة وسر الحلاوة", "Cantaloupe and melon: the right season and the secret of sweetness"),
+    excerpt: l("كيف يتحكم الصنف والري والتسميد وموعد الحصاد في درجة الحلاوة.", "How variety, irrigation, fertilizing and harvest timing control sweetness."),
+    intro: l("درجة الحلاوة هي أول ما يسأل عنه المشتري في الكانتالوب والشمام. ويتحكم فيها اختيار الصنف وموعد الزراعة والتسميد والري، وأخيرًا موعد الحصاد.", "Sweetness is the first thing a buyer asks about in cantaloupe and melon. It is controlled by variety choice, planting date, fertilizing, irrigation, and finally the harvest date."),
+    blocks: [
+      H("اختر العروة", "Choose the season"),
+      P("تُزرع الأنفاق المبكرة من ديسمبر إلى فبراير، وتُزرع العروة الصيفي المكشوفة في مارس. الزراعة في موعدها تعطي ثمارًا أحلى، لأن الثمرة تنضج في جو مشمس ومعتدل الحرارة.", "Early tunnels are sown from December to February, and the open-field summer season is sown in March. Planting on time gives sweeter fruit because the fruit ripens in sunny, mild weather."),
+      IMG("cantaloupe_land.jpg", "حقل كانتالوب في مرحلة الإثمار", "Cantaloupe field at the fruiting stage"),
+      H("الري والتسميد", "Irrigation and fertilizing"),
+      P("قلّل الري تدريجيًا مع اقتراب النضج، فالمبالغة في المياه تخفف الحلاوة وتزيد التشقق. ركّز على البوتاسيوم في مرحلة تكوين الثمار لتحسين اللون وتركيز السكر.", "Reduce irrigation gradually as ripening nears, because too much water dilutes sweetness and increases cracking. Focus on potassium during fruit formation to improve color and sugar concentration."),
+      LI("اضبط الري بحسب مرحلة النمو وليس بجدول ثابت.", "Adjust irrigation to the growth stage, not a fixed schedule."),
+      LI("قلّل الري قبل الحصاد بنحو أسبوع.", "Cut back irrigation about a week before harvest."),
+      LI("حافظ على سلامة الأوراق لحماية الثمار من لسعة الشمس.", "Keep leaves healthy to protect fruit from sunscald."),
+      GAL("cantaloupe_round.jpg", "melon_field.jpg", "ثمار متجانسة الحجم وحقل منتظم", "Evenly sized fruit and a uniform field"),
+      H("متى تحصد؟", "When to harvest?"),
+      P("علامات النضج: تغيّر لون القشرة، وانفصال الثمرة بسهولة عن الحامل، ورائحة مميزة. الحصاد في الميعاد الصحيح يضمن حلاوة أعلى وعمرًا تسويقيًا أطول.", "Signs of ripeness: a change in skin color, the fruit separating easily from the stem, and a distinctive aroma. Harvesting at the right time ensures higher sweetness and a longer shelf life."),
+      TIP("الفريق الفني يساعدك في اختيار صنف الكانتالوب أو الشمام المناسب لموعد زراعتك وللسوق الذي تبيع فيه.", "The technical team helps you choose the cantaloupe or melon variety that suits your planting date and the market you sell to."),
+    ] },
+  { slug: "feed-quality-better-animal-production", publishedAt: "2026-10-18", readMinutes: 5, cover: "calf.jpg", coverPos: "center",
+    tag: l("الأعلاف", "Feed"), title: l("جودة العلف.. بداية إنتاج حيواني أفضل", "Feed quality: the start of better animal production"),
+    excerpt: l("كيف تؤثر جودة الخامات والتخزين على نمو العجول وإنتاج اللبن.", "How ingredient quality and storage affect calf growth and milk yield."),
+    intro: l("العلف أكبر بند في تكلفة الإنتاج الحيواني، وأي خلل في جودته ينعكس على النمو والإنتاج والصحة. وجودة العلف تُبنى على ثلاث خطوات: خامات سليمة، وخلط دقيق، وتخزين صحيح.", "Feed is the largest item in the cost of animal production, and any flaw in its quality shows in growth, output and health. Feed quality is built on three steps: sound ingredients, precise mixing and correct storage."),
+    blocks: [
+      H("الخامات هي الأساس", "Ingredients are the foundation"),
+      P("يعتمد العلف الجيد على خامات نظيفة وخالية من العفن والرطوبة الزائدة. الحبوب المخزنة في ظروف رطبة قد تحمل سموم فطرية تضعف الحيوان وتقلل استفادته من العلف.", "Good feed depends on clean ingredients free of mold and excess moisture. Grain stored in damp conditions can carry fungal toxins that weaken the animal and reduce how much it gets from the feed."),
+      IMG("calf.jpg", "عجل في مزرعة إنتاج حيواني", "A calf on an animal production farm"),
+      H("التوازن والخلط", "Balance and mixing"),
+      P("يحتاج كل عمر وكل غرض إنتاجي إلى تركيبة مختلفة من البروتين والطاقة والمعادن والفيتامينات. الخلط المتجانس يضمن أن كل حيوان يحصل على نفس الجودة في كل وجبة.", "Each age and production purpose needs a different formula of protein, energy, minerals and vitamins. Even mixing ensures every animal gets the same quality in every meal."),
+      LI("استخدم تركيبة مناسبة لعمر الحيوان وغرض التربية.", "Use a formula suited to the animal's age and purpose."),
+      LI("راجع نسبة الرطوبة في الخامات قبل الخلط.", "Check the moisture level of ingredients before mixing."),
+      LI("احرص على تجانس الخلط وسجّل كل دفعة.", "Make sure the mix is even and record every batch."),
+      H("التخزين", "Storage"),
+      P("خزّن العلف في مكان جاف وجيد التهوية، بعيدًا عن الأرض والجدران، وطبّق قاعدة الأقدم أولًا. استهلك الكميات خلال المدة المناسبة حتى لا تفقد قيمتها الغذائية.", "Store feed in a dry, well-ventilated place away from the floor and walls, and apply the first-in, first-out rule. Use quantities within a suitable time so they do not lose nutritional value."),
+      GAL("calf.jpg", "chicken.jpg", "نخدم الإنتاج الحيواني والداجني", "We serve animal and poultry production"),
+      TIP("مصنع الأعلاف التابع لجرين ديزرت ينتج تركيبات للحيوان والداجن. تواصل مع فريق المبيعات لمعرفة التركيبة المناسبة لمزرعتك.", "Green Desert's feed factory produces formulas for livestock and poultry. Contact the sales team to find the right formula for your farm."),
+    ] },
+  { slug: "poultry-nutrition-tips", publishedAt: "2026-10-10", readMinutes: 4, cover: "chicken.jpg", coverPos: "65% center",
+    tag: l("الدواجن", "Poultry"), title: l("نصائح تغذية الدواجن", "Poultry nutrition tips"),
+    excerpt: l("مراحل التغذية، وأهمية المياه، وكيف تتعامل مع الإجهاد الحراري.", "Feeding stages, the importance of water, and how to handle heat stress."),
+    intro: l("تغذية الدواجن علم دقيق، فالفرق الصغير في التركيبة أو في مواعيد التقديم يظهر في معدل التحويل الغذائي ووزن الطائر. هذه نصائح أساسية لأي مزرعة.", "Poultry nutrition is a precise science: a small difference in the formula or in feeding times shows in feed conversion and bird weight. These are essential tips for any farm."),
+    blocks: [
+      H("غذِّ كل مرحلة بما يناسبها", "Feed each stage what it needs"),
+      P("تنقسم التغذية إلى مراحل: بادئ ونامي وناهي، ولكل منها نسبة بروتين وطاقة مختلفة. يكون الانتقال بين المراحل تدريجيًا خلال أيام قليلة حتى لا يتأثر الاستهلاك.", "Feeding is divided into stages: starter, grower and finisher, each with a different protein and energy level. Move between stages gradually over a few days so intake is not affected."),
+      H("المياه عنصر غذائي", "Water is a nutrient"),
+      P("يشرب الطائر ضعف ما يأكله تقريبًا، ونقص المياه يخفض استهلاك العلف مباشرة. نظّف الخطوط والمساقي بانتظام وتأكد من برودة المياه في الصيف.", "A bird drinks about twice what it eats, and a lack of water directly lowers feed intake. Clean the lines and drinkers regularly and make sure water stays cool in summer."),
+      LI("قدّم العلف في أوقات ثابتة وبكميات موزعة.", "Feed at fixed times in spread-out amounts."),
+      LI("وفّر مساحة معالف كافية لكل طائر.", "Provide enough feeder space for every bird."),
+      LI("راقب لون الزرق واستهلاك المياه يوميًا.", "Watch droppings color and water intake daily."),
+      H("الإجهاد الحراري", "Heat stress"),
+      P("في الصيف يقل استهلاك العلف مع ارتفاع الحرارة. قدّم العلف في الأوقات الباردة من اليوم وزِد التهوية، واستشر الأخصائي لتعديل التركيبة عند الحاجة.", "In summer, feed intake drops as temperatures rise. Feed during the cooler parts of the day, increase ventilation, and consult a specialist to adjust the formula when needed."),
+      TIP("كل مزرعة لها ظروفها. الفريق الفني يساعدك في اختيار برنامج التغذية الأنسب لنوع الطائر وعمره.", "Every farm has its own conditions. The technical team helps you choose the best feeding program for the bird type and age."),
+    ] },
+];
+
+export const CONTENT = {
+  hero: { title: l("خبرة الماضي.. لمستقبل أفضل", "Experience of the past.. for a better future"), image: "hero.jpg" },
+  intro: {
+    heading: l("من سنة 2000 ونحن شريك المزارع المصري، بأصناف أعلى إنتاجية وأكثر تحمّلًا للأمراض.", "Since 2000 we have been the Egyptian farmer's partner, with higher-yielding, more disease-tolerant varieties."),
+    text: l("من مقرنا الرئيسي في المنيا ومن فروعنا في السادات والقاهرة، بنوصّل أفضل الأصناف والأسمدة والحلول الزراعية للمزارع المصري.", "From our headquarters in Minya and our branches in Sadat and Cairo, we deliver the best varieties, fertilizers and agricultural solutions to Egyptian farmers."),
+    statsNote: l("", ""),
+  },
+  stats: [
+    { value: 26, sinceYear: 2000, suffix: "+", label: l("سنة من الخبرة في السوق المصري", "Years of experience in the Egyptian market") },
+    { value: 3, suffix: "", label: l("شركات عالمية نعمل معها", "Global companies we work with") },
+    { value: 5, suffix: "", label: l("محاصيل نتخصص فيها", "Crops we specialize in") },
+    { value: 14, suffix: "", label: l("صنف ناجح عند المزارعين", "Varieties proven with farmers") },
+  ],
+  mission: {
+    title: l("رسالتنا", "Our mission"),
+    text: l("دعم التنمية الزراعية وتقديم حلول مبتكرة تساعد المزارع المصري في تحسين الإنتاجية وجودة محاصيله.", "Supporting agricultural development and offering innovative solutions that help Egyptian farmers improve productivity and crop quality."),
+    background: "tractor.jpg",
+    groups: [
+      { title: l("الزراعة والحلول الزراعية", "Farming and agricultural solutions"), items: [
+        { icons: ["field"], label: l("بذور أعلى إنتاجية", "Higher-yielding seeds") },
+        { icons: ["sack"], label: l("أسمدة وحلول زراعية", "Fertilizers and farming solutions") },
+        { icons: ["barn"], label: l("دعم فني للمزارع", "Technical support for farmers") },
+      ] },
+      { title: l("الإنتاج والتوزيع", "Production and distribution"), items: [
+        { icons: ["chicken", "cow"], label: l("مصنع أعلاف حيوانية وداجنة", "Livestock and poultry feed factory") },
+        { icons: ["steak"], label: l("مزارع إنتاج حيواني وداجني", "Livestock and poultry farms") },
+        { icons: ["store"], label: l("فروع لتسهيل التوزيع", "Branches to ease distribution") },
+      ] },
+    ],
+  },
+  crops: { title: l("أصنافنا", "Our varieties"), allButton: l("كل الأصناف", "All varieties"), moreButton: l("اعرف أكتر", "Learn more") },
+  varieties: { allTitle: l("كل الأصناف", "All varieties") },
+  partners: { title: l("الشركات العالمية التي نمثلها", "The global companies we represent"), text: l("من سنة 2008 تحولنا من التجارة إلى الوكالة الحصرية لأصناف وشركات عالمية بتقدم أفضل الأصناف للسوق المصري.", "Since 2008 we moved from trading to exclusive agency for global varieties and companies, bringing the best varieties to the Egyptian market.") },
+  branches: { title: l("فروعنا", "Our branches"), mainLabel: l("المقر الرئيسي", "Headquarters") },
+  news: { title: l("آخر الأخبار والنصائح الزراعية", "Latest farming news and tips"), allButton: l("كل الأخبار والنصائح", "All news and tips") },
+  blog: { title: l("الأخبار والنصائح الزراعية", "Farming news and tips"), text: l("مقالات عملية من فريق الدعم الفني: مواعيد العروات، الإنبات، الوقاية من الأمراض، وتغذية الحيوان والداجن.", "Practical articles from the technical support team: planting seasons, germination, disease prevention, and livestock and poultry nutrition.") },
+  contact: { title: l("محتاج صنف أو استشارة؟", "Need a variety or advice?"), text: l("كلم أقرب فرع أو ابعت لنا على الإيميل، وفريق الدعم الفني هيرد عليك.", "Call the nearest branch or send us an email, and the technical support team will get back to you.") },
+  footer: { tagline: l("خبرة الماضي.. لمستقبل أفضل", "Experience of the past.. for a better future"), copyright: l("جرين ديزرت للتنمية الزراعية، منذ 2000", "Green Desert Agricultural Development, since 2000") },
+  seo: {
+    home: { title: l("جرين ديزرت للتنمية الزراعية", "Green Desert Agricultural Development"), description: l("جرين ديزرت: شريك المزارع المصري منذ سنة 2000، أصناف بذور أعلى إنتاجية وأكثر تحمّلًا للأمراض، وأسمدة وحلول زراعية.", "Green Desert: Egypt's farming partner since 2000. Higher-yielding, more disease-tolerant seed varieties, fertilizers and agricultural solutions.") },
+    blog: { title: l("الأخبار والنصائح الزراعية", "Farming news and tips"), description: l("مقالات عملية من فريق الدعم الفني: مواعيد العروات، الإنبات، الوقاية من الأمراض وتغذية الحيوان والداجن.", "Practical articles from the technical support team on planting seasons, germination, disease prevention and animal nutrition.") },
+  },
+};
+
+export const SETTINGS = {
+  general: {
+    siteName: l("جرين ديزرت للتنمية الزراعية", "Green Desert Agricultural Development"),
+    tagline: l("خبرة الماضي.. لمستقبل أفضل", "Experience of the past.. for a better future"),
+    logo: "logo.png",
+    phones: ["02 2723 4222", "010 6553 2773"],
+    emails: ["greendesert.eg@gmail.com"],
+    address: l("المنيا، السادات، القاهرة", "Minya, Sadat, Cairo"),
+    social: { facebook: "https://www.facebook.com/share/1JV5eJUaNZ/" },
+  },
+  contact: { receiverEmail: "greendesert.eg@gmail.com" },
+  seo: {
+    defaultTitle: l("جرين ديزرت للتنمية الزراعية", "Green Desert Agricultural Development"),
+    defaultDescription: l("شريك المزارع المصري منذ سنة 2000: بذور، أسمدة وحلول زراعية.", "Egypt's farming partner since 2000: seeds, fertilizers and agricultural solutions."),
+    keywords: l("بذور, خيار, طماطم, فلفل, كانتالوب, كوسة, أسمدة, أعلاف, مصر", "seeds, cucumber, tomato, pepper, cantaloupe, squash, fertilizers, feed, Egypt"),
+  },
+};
