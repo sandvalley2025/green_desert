@@ -31,6 +31,22 @@ For a production build start the API first (`next build` reads content from it),
 
 Dashboard: `/dashboard` — sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Change the password in **Account**.
 
+### Run with Docker
+
+```bash
+# 1. fill backend/.env and frontend/.env.local (same as above)
+# 2. optional: cp .env.example .env   → SITE_URL (public URL, baked into the build), WEB_PORT, API_PORT
+docker compose up -d --build          # website http://localhost:3001  (API on :8080, optional)
+docker compose logs -f                # follow logs
+docker compose down                   # stop (add -v to also delete the uploads volume)
+```
+
+- `backend/Dockerfile`, `frontend/Dockerfile` (Next.js `output: "standalone"`), `docker-compose.yml` at the root. Images run as a non-root user and have health checks; no `.env` file is copied into an image.
+- Processed images live in the `uploads` volume; it is pre-filled from `backend/uploads` the first time.
+- Inside Compose the website reaches the API at `http://backend:8080` and the API refreshes the website cache at `http://frontend:3001` (`REVALIDATE_URL`) — set automatically.
+- For production: put the real public URL in `SITE_URL` (root `.env`) **and** `CLIENT_URL` (backend/.env), set `COOKIE_SECURE=true`, put a TLS reverse proxy (Caddy/Nginx/Traefik) in front of port 3001, and allow the server's IP in MongoDB Atlas. Changing `SITE_URL` needs a rebuild.
+- `npm run seed` reads the design reference folder, which is not in the image — run it from your machine (`cd backend && npm run seed`) against the same `MONGO_URI`.
+
 ## 3. After first login (Dashboard → Settings)
 1. **General** – logo, phones, emails, social links
 2. **Email** – receiver address + SMTP (Gmail: use an *App Password*), press *Send test email*

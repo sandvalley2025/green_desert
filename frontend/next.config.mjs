@@ -5,6 +5,8 @@ const BACKEND_URL = (process.env.BACKEND_URL || "http://localhost:8080").replace
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server in .next/standalone (used by the Dockerfile; `next start` keeps working).
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },

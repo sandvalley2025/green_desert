@@ -1,0 +1,18 @@
+# Keep the image small and secret-free: env values are passed at runtime (env_file / --env-file).
+node_modules
+npm-debug.log*
+*.log
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.dockerignore
+Dockerfile
+nodemon.json
+coverage
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+# uploads/ IS copied on purpose: it pre-fills the uploads volume the first time the container starts.

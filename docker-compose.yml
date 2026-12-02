@@ -1,0 +1,51 @@
+# Green Desert — website (Next.js) + API (Express) in Docker.
+#
+#   1. Fill backend/.env and frontend/.env.local (see their .env.example files).
+#   2. Optional: copy .env.example → .env here to change public URL / host ports.
+#   3. docker compose up -d --build        → website http://localhost:3001
+#
+# The database is MongoDB Atlas (MONGO_URI in backend/.env) — allow the server's IP in Atlas.
+# The browser only talks to the website; /api and /uploads are proxied to the API over the
+# internal network, so auth cookies stay first-party.
+
+name: green-desert
+
+services:
+  backend:
+    build: ./backend
+    image: green-desert-api
+    restart: unless-stopped
+    env_file:
+      - backend/.env # secrets: MONGO_URI, JWT_*, ADMIN_*, REVALIDATE_SECRET, COOKIE_*, CLIENT_URL…
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      # the API calls the website's cache-refresh hook over the internal network
+      REVALIDATE_URL: http://frontend:3001
+    volumes:
+      - uploads:/app/uploads # processed images; first run is pre-filled from the image
+    ports:
+      # optional: only needed to call the API directly (the website proxies /api itself)
+      - "${API_PORT:-8080}:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-http://localhost:3001}
+        BACKEND_URL: http://backend:8080
+    image: green-desert-web
+    restart: unless-stopped
+    env_file:
+      - frontend/.env.local # REVALIDATE_SECRET (must equal the API's)
+    environment:
+      NODE_ENV: production
+      BACKEND_URL: http://backend:8080 # server-side data fetching (overrides the localhost dev value)
+    ports:
+      - "${WEB_PORT:-3001}:3001"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  uploads:

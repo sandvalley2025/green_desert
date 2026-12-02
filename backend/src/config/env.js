@@ -26,6 +26,9 @@ export const env = {
   cookieSecure: required("COOKIE_SECURE", isProd ? "true" : "false") === "true",
   cookieSameSite: required("COOKIE_SAMESITE", "lax"),
   revalidateSecret: required("REVALIDATE_SECRET", ""),
+  // Address the API uses to reach the website's /internal/revalidate hook (server-to-server).
+  // Defaults to CLIENT_URL; differs in Docker, e.g. http://frontend:3001.
+  revalidateUrl: trimSlash(required("REVALIDATE_URL", required("CLIENT_URL", "http://localhost:3001"))),
   adminEmail: required("ADMIN_EMAIL", ""),
   adminPassword: required("ADMIN_PASSWORD", ""),
   adminName: required("ADMIN_NAME", "Admin"),
