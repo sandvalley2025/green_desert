@@ -10,6 +10,7 @@ import { pick } from "@/lib/helpers";
 import { buildMetadata } from "@/lib/seo";
 import { MotionProvider } from "@/components/site/motion";
 import Chrome from "@/components/site/Chrome";
+import Preloader from "@/components/site/Preloader";
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -47,6 +48,7 @@ export default async function SiteLayout({ children }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">
           {t.meta.skip}
         </a>
+        <Preloader label={t.meta.loading} hint={t.meta.loadingHint} />
         <MotionProvider>
           <Suspense fallback={<Fallback />}>
             <Chrome lang={lang}>{children}</Chrome>

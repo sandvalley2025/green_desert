@@ -29,6 +29,7 @@ export function Uploader({ onDone, compact }) {
     try {
       const { items } = await uploadFiles("/media", fd, setProgress);
       qc.invalidateQueries({ queryKey: ["media"] });
+      qc.invalidateQueries({ queryKey: ["overview"] });
       toast.success(t("{n} image(s) uploaded", { n: items.length }));
       setAlt({ ar: "", en: "" });
       onDone?.(items);

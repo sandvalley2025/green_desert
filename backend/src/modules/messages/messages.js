@@ -74,7 +74,7 @@ async function deliver(msg) {
   // ----- telegram -----
   const tg = settings.telegram;
   if (!tg.enabled || !tg.chatIds.length) {
-    msg.telegramDelivery = { status: "skipped", error: "Telegram disabled", at: new Date() };
+    msg.telegramDelivery = { status: "skipped", error: !tg.enabled ? "Telegram disabled" : "No Telegram chat set", at: new Date() };
   } else {
     try {
       const cfg = await getTelegramConfig();

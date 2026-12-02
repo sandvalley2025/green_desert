@@ -16,7 +16,7 @@ function Delivery({ label, d }) {
   const t = useT();
   if (!d) return null;
   return (
-    <span title={d.error || ""} className="inline-flex items-center gap-1">
+    <span title={d.error ? t(d.error) : ""} className="inline-flex items-center gap-1">
       <span className="text-soft">{label}</span>
       <Badge tone={TONE[d.status]}>{t(d.status)}</Badge>
     </span>

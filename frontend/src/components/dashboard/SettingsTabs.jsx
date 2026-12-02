@@ -63,7 +63,11 @@ function SectionFormInner({ section, fields, title, description, icon: Icon, ser
       onSaved?.();
     },
     onError: (e) => {
-      if (e instanceof ApiError && e.errors) form.setErrors(e.errors);
+      if (e instanceof ApiError && e.errors) {
+        // an array body is validated on its own, so paths come back as "0.value": put the field name in front
+        const name = fields[0].name;
+        form.setErrors(bodyIsArray ? Object.fromEntries(Object.entries(e.errors).map(([k, v]) => [k && k !== "_" ? `${name}.${k}` : name, v])) : e.errors);
+      }
       toast.error(e.message === "Validation failed" ? t("Please fix the highlighted fields") : t(e.message));
     },
   });

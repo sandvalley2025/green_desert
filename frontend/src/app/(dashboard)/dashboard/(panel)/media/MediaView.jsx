@@ -32,7 +32,7 @@ function Detail({ media, onClose }) {
   });
   const del = useMutation({
     mutationFn: () => api(`/media/${media._id}`, { method: "DELETE" }),
-    onSuccess: () => (qc.invalidateQueries({ queryKey: ["media"] }), toast.success(t("Image deleted")), onClose()),
+    onSuccess: () => (qc.invalidateQueries({ queryKey: ["media"] }), qc.invalidateQueries({ queryKey: ["overview"] }), toast.success(t("Image deleted")), onClose()),
     onError: (e) => toast.error(e instanceof ApiError && e.status === 409 ? t("This image is in use. Replace it where it is used first.") : t(e.message)),
   });
 
@@ -43,7 +43,8 @@ function Detail({ media, onClose }) {
     setProgress(0);
     try {
       await uploadFiles(`/media/${media._id}/file`, fd, setProgress, "PUT");
-      qc.invalidateQueries({ queryKey: ["media"] });
+      // the new file has new URLs: refresh every cached list that shows this image (crops, varieties, content…)
+      qc.invalidateQueries();
       toast.success(t("Image replaced everywhere it is used"));
       onClose();
     } catch (e) {

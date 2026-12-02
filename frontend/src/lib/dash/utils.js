@@ -94,3 +94,6 @@ export const fmtDateTime = (iso, lang) => {
 };
 
 export const fmtBytes = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+/** True when the public website shows this article (published and its date has come). Client-side only. */
+export const isArticleLive = (a) => !!a?.published && (!a.publishedAt || new Date(a.publishedAt) <= new Date());

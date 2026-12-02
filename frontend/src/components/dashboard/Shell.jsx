@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useIsFetching, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   FiBriefcase, FiExternalLink, FiFileText, FiGrid, FiHome, FiImage, FiLayers, FiLogOut, FiMail, FiMapPin, FiMenu, FiPackage, FiSettings, FiUser, FiX,
@@ -11,7 +11,8 @@ import {
 import { api } from "@/lib/dash/api";
 import { PREFETCH, fetchList, listKey } from "@/lib/dash/queries";
 import { AuthProvider, useAuth, useLang, useT } from "./Providers";
-import { ConfirmProvider, Spinner, cx } from "./ui";
+import { ConfirmProvider, cx } from "./ui";
+import LoaderScreen, { LOADER_FADE_MS } from "@/components/site/LoaderScreen";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: FiGrid, exact: true },
@@ -166,18 +167,46 @@ function Panel({ children }) {
   );
 }
 
+// Both languages are rendered and the page direction picks one: the dashboard language is applied to <html>
+// before first paint (layout init script), so there is no English → Arabic flash while React hydrates.
+const both = (en, ar) => (
+  <>
+    <span className="rtl:hidden">{en}</span>
+    <span className="ltr:hidden">{ar}</span>
+  </>
+);
+function DashLoader({ leaving }) {
+  return <LoaderScreen label={both("Loading your dashboard…", "جاري تحميل لوحة التحكم…")} hint={both("Fetching the latest content", "نجلب أحدث المحتوى")} leaving={leaving} />;
+}
+
+const FIRST_DATA_MAX_MS = 2_500; // after sign-in is confirmed, wait at most this long for the first page's data
+
 function Guard({ children }) {
   const { admin, loading, unauthorized, logout, error } = useAuth();
+  const fetching = useIsFetching();
+  const [phase, setPhase] = useState("shown"); // loader over the panel: shown → leaving → gone (once per full load)
   useEffect(() => {
     if (!loading && !admin && unauthorized) logout();
   }, [loading, admin, unauthorized, logout]);
-  if (loading || (!admin && unauthorized)) {
-    return (
-      <div className="grid min-h-screen place-items-center bg-cream text-forest" role="status" aria-label="Loading">
-        <Spinner size={30} />
-      </div>
-    );
-  }
+  // signed in: keep the loader until the first page's queries have settled (short debounce, since they start
+  // right after the panel mounts), or the cap — then fade it out
+  useEffect(() => {
+    if (phase !== "shown" || !admin || fetching) return;
+    const id = setTimeout(() => setPhase("leaving"), 150);
+    return () => clearTimeout(id);
+  }, [admin, fetching, phase]);
+  useEffect(() => {
+    if (!admin) return;
+    const id = setTimeout(() => setPhase((p) => (p === "shown" ? "leaving" : p)), FIRST_DATA_MAX_MS);
+    return () => clearTimeout(id);
+  }, [admin]);
+  useEffect(() => {
+    if (phase !== "leaving") return;
+    const id = setTimeout(() => setPhase("gone"), LOADER_FADE_MS);
+    return () => clearTimeout(id);
+  }, [phase]);
+
+  if (loading || (!admin && unauthorized)) return <DashLoader />;
   if (!admin) {
     return (
       <div className="grid min-h-screen place-items-center bg-cream p-6 text-center">
@@ -189,7 +218,12 @@ function Guard({ children }) {
       </div>
     );
   }
-  return <Panel>{children}</Panel>;
+  return (
+    <>
+      <Panel>{children}</Panel>
+      {phase !== "gone" && <DashLoader leaving={phase === "leaving"} />}
+    </>
+  );
 }
 
 export default function Shell({ children }) {

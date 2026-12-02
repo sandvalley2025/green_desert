@@ -442,4 +442,9 @@ export const AR = {
   "Bot": "البوت",
   "No chats yet. Open the bot in Telegram, press Start, then try again.": "لا توجد محادثات بعد. افتح البوت في تيليجرام واضغط Start ثم حاول مجددًا.",
   "Test message sent. Check Telegram.": "تم إرسال رسالة تجريبية. تحقق من تيليجرام.",
+  "Telegram disabled": "تيليجرام غير مفعّل",
+  "No Telegram chat set": "لم تتم إضافة محادثة تيليجرام",
+  "No receiver email set": "لم يتم تعيين بريد المستلم",
+  "SMTP disabled": "إرسال البريد (SMTP) غير مفعّل",
+  "Scheduled": "مجدول",
 };

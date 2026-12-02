@@ -1,5 +1,5 @@
 {
-  "meta": { "siteName": "Green Desert", "skip": "Skip to content" },
+  "meta": { "siteName": "Green Desert", "skip": "Skip to content", "loading": "Loading…", "loadingHint": "Preparing the latest varieties for you" },
   "nav": {
     "label": "Main navigation",
     "crops": "Varieties",

@@ -7,9 +7,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FiArrowLeft, FiExternalLink, FiSave } from "react-icons/fi";
 import { api, ApiError } from "@/lib/dash/api";
 import { itemKey } from "@/lib/dash/queries";
-import { emptyFor, payloadFor } from "@/lib/dash/utils";
+import { emptyFor, isArticleLive, payloadFor } from "@/lib/dash/utils";
 import { FormFields, useFormState } from "./forms";
-import { useT, useToast } from "./Providers";
+import { useLang, useT, useToast } from "./Providers";
 import { Button, Card, Skeleton } from "./ui";
 
 const POS = ["center", "top", "bottom", "left", "right", "65% center", "35% center"].map((v) => ({ value: v, label: v, raw: true }));
@@ -56,6 +56,7 @@ const blank = () => ({ ...emptyFor(articleFields), published: true, readMinutes:
 
 export default function ArticleEditor({ id }) {
   const t = useT();
+  const { lang } = useLang();
   const toast = useToast();
   const router = useRouter();
   const qc = useQueryClient();
@@ -63,6 +64,7 @@ export default function ArticleEditor({ id }) {
   const loadedRef = useRef(null);
 
   const q = useQuery({ queryKey: itemKey("articles", id), queryFn: () => api(`/articles/${id}`).then((d) => d.item), enabled: !!id });
+  const saved = q.data; // what the website has (unsaved edits are not live yet)
   useEffect(() => {
     const it = q.data;
     if (!it) return;
@@ -102,8 +104,8 @@ export default function ArticleEditor({ id }) {
           <FiArrowLeft className="rtl:-scale-x-100" /> {t("Articles")}
         </Link>
         <h1 className="m-0 min-w-0 flex-1 truncate font-heading text-xl font-bold text-forest-deep">{id ? form.value.title?.en || form.value.title?.ar || t("Edit article") : t("New article")}</h1>
-        {id && form.value.published && form.value.slug && (
-          <a href={`/en/blog/${form.value.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-[13.5px] font-semibold text-forest-deep no-underline hover:border-leaf">
+        {id && isArticleLive(saved) && saved.slug && (
+          <a href={`/${lang}/blog/${saved.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-[13.5px] font-semibold text-forest-deep no-underline hover:border-leaf">
             <FiExternalLink size={14} /> {t("View")}
           </a>
         )}

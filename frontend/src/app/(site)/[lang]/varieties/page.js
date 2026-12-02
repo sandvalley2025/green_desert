@@ -19,7 +19,8 @@ export async function generateMetadata({ params }) {
     path: "/varieties",
     title: pick(site?.content?.varieties?.allTitle, lang) || t.nav.crops,
     description: t.variety.pageText,
-    media: site?.content?.crops?.image,
+    // share image: the first crop's photo (falls back to Settings → SEO share image)
+    media: site?.crops?.find((c) => c.image)?.image,
   });
 }
 

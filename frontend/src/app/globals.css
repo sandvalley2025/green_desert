@@ -91,6 +91,23 @@ img {
   scrollbar-width: none;
 }
 
+/* ---------- first-load preloader (components/site/Preloader.jsx) ---------- */
+@keyframes gd-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gd-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes gd-bar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}
+.gd-preloader-ring { animation: gd-spin 1.1s linear infinite; }
+.gd-preloader-breathe { animation: gd-breathe 1.8s ease-in-out infinite; }
+.gd-preloader-bar { animation: gd-bar 1.3s ease-in-out infinite; }
+[dir="rtl"] .gd-preloader-bar { animation-direction: reverse; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -104,7 +104,14 @@ export const changePassword = asyncHandler(async (req, res) => {
   admin.resetTokenHash = "";
   admin.resetExpires = null;
   await admin.save();
-  setAuthCookies(res, admin, true); // keep this session alive
+  // keep this session alive, with the same "remember me" choice it was created with
+  let remember = true;
+  try {
+    remember = verifyRefresh(req.cookies?.[REFRESH_COOKIE]).r === 1;
+  } catch {
+    /* no/invalid refresh cookie: keep the default */
+  }
+  setAuthCookies(res, admin, remember);
   res.json({ ok: true });
 });
 

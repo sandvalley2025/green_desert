@@ -7,6 +7,9 @@ import { findUsage } from "./usage.js";
 import { revalidateFrontend } from "../../utils/revalidate.js";
 import { zL } from "../../utils/schemas.js";
 
+// how long replaced image files stay on disk for pages already open in browsers
+const OLD_FILES_GRACE_MS = 10 * 60_000;
+
 export const altSchema = z.object({ alt: zL(300) });
 
 export const list = asyncHandler(async (req, res) => {
@@ -59,8 +62,12 @@ export const replace = asyncHandler(async (req, res) => {
   const old = doc.files.map((f) => ({ key: f.key }));
   Object.assign(doc, { ...data });
   await doc.save();
-  await removeFiles(old);
-  revalidateFrontend(["site", "articles"]);
+  // Old files are removed only once the website has dropped its cached pages, and after a grace
+  // period for pages already open in browsers. If the website can't be told, they are kept
+  // (cached pages still point at them) — an orphan clean-up can remove them later.
+  const refreshed = await revalidateFrontend(["site", "articles"]);
+  if (refreshed) setTimeout(() => removeFiles(old).catch((e) => console.warn("[media] old files not removed:", e.message)), OLD_FILES_GRACE_MS).unref();
+  else console.warn(`[media] website cache not refreshed; kept the previous files of ${doc._id}`);
   res.json({ item: doc });
 });
 

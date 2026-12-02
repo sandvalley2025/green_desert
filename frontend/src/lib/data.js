@@ -13,9 +13,16 @@ async function get(path) {
     headers: { accept: "application/json" },
     signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
-  if (res.status === 404) return { notFound: true };
+  if (res.status === 404) return { ...(await res.json().catch(() => ({}))), notFound: true };
   if (!res.ok) throw new Error(`API ${res.status}`);
   return res.json();
+}
+
+// Articles can be scheduled (published with a future date). The API says when the next one goes
+// live (nextPublishIn, seconds); within the hour we cache for minutes so it appears on time.
+const SCHEDULE_WINDOW_S = 60 * 60;
+function scheduleLife(nextPublishIn) {
+  if (nextPublishIn && nextPublishIn <= SCHEDULE_WINDOW_S) cacheLife("minutes");
 }
 
 export async function getSite() {
@@ -37,6 +44,7 @@ export async function getArticles(limit = 30) {
   cacheLife("hours");
   try {
     const data = await get(`/articles?limit=${limit}`);
+    scheduleLife(data.nextPublishIn);
     return data.items || [];
   } catch (e) {
     console.warn("[data] getArticles failed:", e.message);
@@ -54,6 +62,7 @@ export async function getArticle(slug) {
   cacheLife("hours");
   try {
     const data = await get(`/articles/${encodeURIComponent(slug)}`);
+    scheduleLife(data.nextPublishIn);
     return data.notFound ? null : data.item;
   } catch (e) {
     console.warn("[data] getArticle failed:", e.message);
@@ -67,7 +76,9 @@ export async function getSitemapData() {
   cacheTag("articles");
   cacheLife("hours");
   try {
-    return (await get("/sitemap")).articles || [];
+    const data = await get("/sitemap");
+    scheduleLife(data.nextPublishIn);
+    return data.articles || [];
   } catch {
     cacheLife("seconds");
     return [];
