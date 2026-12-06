@@ -42,7 +42,7 @@ export function ContactSection({ site, lang }) {
   const g = site.settings.general;
   const email = g.emails?.[0];
   return (
-    <section id="contact" className="bg-leaf-dark px-[5%] py-14 text-ink-green">
+    <section id="contact" className="bg-leaf-dark px-[5%] py-10 text-ink-green sm:py-14">
       <Reveal className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-1.5">
           <h2 className="m-0 font-heading text-[clamp(22px,2.2vw,30px)] font-bold leading-[1.4]">{pick(c.title, lang)}</h2>
@@ -63,7 +63,7 @@ export function ContactSection({ site, lang }) {
           )}
         </div>
         {email && (
-          <a href={`mailto:${email}`} dir="ltr" className="max-w-full rounded-full bg-white px-[26px] py-3 text-[19px] font-semibold text-ink-green no-underline [overflow-wrap:anywhere]">
+          <a href={`mailto:${email}`} dir="ltr" className="max-w-full rounded-full bg-white px-5 py-3 text-base sm:px-[26px] sm:text-[19px] font-semibold text-ink-green no-underline [overflow-wrap:anywhere]">
             {email}
           </a>
         )}
@@ -78,12 +78,12 @@ export function Footer({ site, lang, t }) {
   const link = "no-underline hover:text-white";
   const copyright = pick(c.footer?.copyright, lang);
   return (
-    <footer className="bg-forest-deep px-[5%] pb-7 pt-14 text-[#D5E2C6]">
+    <footer className="bg-forest-deep px-[5%] pb-7 pt-10 text-[#D5E2C6] sm:pt-14">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-11">
-        <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
-          <div className="flex flex-[1_1_280px] flex-col items-start gap-4">
-            <div className="rounded-[18px] bg-[#FAF8F3] px-[22px] py-3">
-              <Logo site={site} lang={lang} height={56} />
+        <div className="flex flex-wrap justify-between gap-x-10 gap-y-9 sm:gap-x-16 sm:gap-y-10">
+          <div className="flex flex-[1_1_min(280px,100%)] flex-col items-start gap-4">
+            <div className="rounded-[18px] bg-[#FAF8F3] px-4 py-2.5 sm:px-[22px] sm:py-3">
+              <Logo site={site} lang={lang} height={56} mobileHeight={40} />
             </div>
             <div className="font-heading text-lg font-bold text-white">{pick(c.footer?.tagline, lang)}</div>
             <div className="flex flex-wrap gap-2.5">
@@ -95,7 +95,7 @@ export function Footer({ site, lang, t }) {
             </div>
           </div>
 
-          <nav aria-label={t.footer.varieties} className="flex flex-[1_1_180px] flex-col gap-[7px] text-[15px]">
+          <nav aria-label={t.footer.varieties} className="flex flex-[1_1_140px] flex-col gap-[7px] text-[15px]">
             <div className="mb-1.5 font-heading text-[17px] font-bold text-white">{t.footer.varieties}</div>
             {site.crops.map((cr) => (
               <CropLink key={cr._id} lang={lang} cropKey={cr.key} className={link}>
@@ -104,7 +104,7 @@ export function Footer({ site, lang, t }) {
             ))}
           </nav>
 
-          <nav aria-label={t.footer.company} className="flex flex-[1_1_180px] flex-col gap-[7px] text-[15px]">
+          <nav aria-label={t.footer.company} className="flex flex-[1_1_140px] flex-col gap-[7px] text-[15px]">
             <div className="mb-1.5 font-heading text-[17px] font-bold text-white">{t.footer.company}</div>
             <Link className={link} href={`/${lang}#mission`}>{t.nav.mission}</Link>
             <Link className={link} href={`/${lang}#partners`}>{t.nav.partners}</Link>
@@ -112,7 +112,7 @@ export function Footer({ site, lang, t }) {
             <Link className={link} href={`/${lang}/blog`}>{t.nav.blog}</Link>
           </nav>
 
-          <div className="flex flex-[1_1_220px] flex-col gap-[7px] text-[15px]">
+          <div className="flex min-w-0 flex-[1_1_min(220px,100%)] flex-col gap-[7px] text-[15px] [overflow-wrap:anywhere]">
             <div className="mb-1.5 font-heading text-[17px] font-bold text-white">{t.footer.contact}</div>
             {(g.emails || []).map((e) => (
               <a key={e} href={`mailto:${e}`} className={link}><bdi dir="ltr">{e}</bdi></a>
@@ -126,7 +126,7 @@ export function Footer({ site, lang, t }) {
 
         {/* bottom strip: copyright, centered and linked (Dashboard → Home page → Footer) */}
         {copyright && (
-          <div className="border-t border-[#38562F] px-14 pt-[22px] text-center text-[13.5px]">
+          <div className="border-t border-[#38562F] px-2 pt-[22px] sm:px-14 text-center text-[13.5px]">
             <a
               href={c.footer?.copyrightUrl || `/${lang}`}
               {...(c.footer?.copyrightUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
@@ -12,10 +12,18 @@ import { pick, tpl } from "@/lib/helpers";
 
 function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
   const name = pick(crop.name, lang);
+  const ref = useRef(null);
+  const first = useRef(true);
+  // small screens: the open card is as wide as the strip; bring it fully into view when it opens
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (on) ref.current?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  }, [on]);
   return (
     <div
-      className="relative h-[580px] cursor-pointer overflow-hidden rounded-[26px] bg-forest transition-[flex-grow] duration-[350ms] ease-in-out"
-      style={{ flex: `${on ? 3.4 : 1} 1 0`, minWidth: on ? 420 : 110 }}
+      ref={ref}
+      className={`relative h-[580px] cursor-pointer overflow-hidden rounded-[26px] bg-forest transition-[flex-grow] duration-[350ms] ease-in-out ${on ? "min-w-full sm:min-w-[420px]" : "min-w-[96px] sm:min-w-[110px]"}`}
+      style={{ flex: `${on ? 3.4 : 1} 1 0` }}
       onMouseEnter={onHover}
     >
       <Img media={crop.image} lang={lang} alt="" sizes="(min-width:1024px) 40vw, 420px" />
@@ -26,16 +34,16 @@ function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[30px] text-center font-heading text-[22px] font-bold text-white"
+        className={`pointer-events-none absolute bottom-[30px] text-center font-heading text-[22px] font-bold text-white ${on ? "max-sm:hidden" : ""}`}
         style={{ insetInlineStart: on ? "48%" : 0, insetInlineEnd: 0, transition: "inset-inline-start .35s ease" }}
       >
         {name}
       </div>
       <AnimatePresence>
         {on && (
-          <PanelSlide className="absolute bottom-0 start-0 top-0 flex w-[48%] flex-col justify-end gap-4 bg-sage px-7 py-9 text-forest-deep">
-            <div className="font-heading text-[28px] font-bold leading-[1.3]">{name}</div>
-            <p className="m-0 text-base leading-[1.85]">{pick(crop.desc, lang)}</p>
+          <PanelSlide className="absolute bottom-0 start-0 top-0 flex w-[68%] flex-col justify-end gap-3 overflow-y-auto bg-sage px-5 py-7 text-forest-deep sm:w-[48%] sm:gap-4 sm:px-7 sm:py-9">
+            <div className="font-heading text-[24px] font-bold leading-[1.4] sm:text-[28px] sm:leading-[1.3]">{name}</div>
+            <p className="m-0 text-[15px] leading-[1.85] sm:text-base">{pick(crop.desc, lang)}</p>
             <a
               href="#varieties-list"
               className="self-start rounded-full border-2 border-forest-deep px-6 py-2 text-[15px] font-semibold no-underline"
@@ -67,7 +75,7 @@ export default function CropsVarieties({ crops, varieties, content, lang, t }) {
 
   return (
     <>
-      <section id="crops" className="px-[4%] pb-16 pt-[88px]">
+      <section id="crops" className="px-[4%] pb-12 pt-14 sm:pb-16 sm:pt-[88px]">
         <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-9">
           <div className="no-scrollbar flex w-full gap-4 overflow-x-auto px-0.5 py-1">
             {crops.map((c) => (
@@ -80,7 +88,7 @@ export default function CropsVarieties({ crops, varieties, content, lang, t }) {
         </div>
       </section>
 
-      <section id="varieties-list" className="bg-white px-[5%] pb-[84px] pt-16">
+      <section id="varieties-list" className="bg-white px-[5%] pb-14 pt-12 sm:pb-[84px] sm:pt-16">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-[26px]">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <h2 className="m-0 font-heading text-[clamp(24px,2.4vw,33px)] font-bold leading-[1.4]">{title}</h2>

@@ -84,6 +84,16 @@ img {
   color: #fff !important;
 }
 
+/* logo: height from --lhm (mobile) / --lh (>= sm); set by <Logo> */
+.gd-logo {
+  height: var(--lhm);
+  width: auto;
+  max-width: 100%;
+}
+@media (min-width: 640px) {
+  .gd-logo { height: var(--lh); }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

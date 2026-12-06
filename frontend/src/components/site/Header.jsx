@@ -15,25 +15,27 @@ export function navItems(lang, t) {
   ];
 }
 
-export function Logo({ site, lang, height = 60 }) {
+export function Logo({ site, lang, height = 60, mobileHeight }) {
   const media = site?.settings?.general?.logo;
   const name = pick(site?.settings?.general?.siteName, lang) || "Green Desert";
+  // sizes come from CSS vars (see .gd-logo in globals.css): smaller below the sm breakpoint
+  const vars = { "--lh": height + "px", "--lhm": (mobileHeight ?? Math.round(height * 0.62)) + "px" };
   return media ? (
-    <Img media={media} lang={lang} alt={name} fill={false} priority sizes="240px" style={{ height, width: "auto" }} />
+    <Img media={media} lang={lang} alt={name} fill={false} priority sizes="240px" className="gd-logo" style={vars} />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/images/logo.png" alt={name} style={{ height, width: "auto" }} className="block" />
+    <img src="/images/logo.png" alt={name} style={vars} className="gd-logo block" />
   );
 }
 
 /** Header placed over the hero image (home page). */
 export function HeroHeader({ site, lang, t }) {
   return (
-    <div className="relative flex flex-wrap items-start justify-between gap-4">
-      <Link href={`/${lang}`} aria-label={t.meta.siteName} className="block rounded-es-[28px] bg-[#FAF8F3] px-5 pb-4 pt-[18px] sm:px-8">
-        <Logo site={site} lang={lang} height={60} />
+    <div className="relative flex items-start justify-between gap-3">
+      <Link href={`/${lang}`} aria-label={t.meta.siteName} className="block rounded-es-[22px] bg-[#FAF8F3] px-4 pb-3 pt-3.5 sm:rounded-es-[28px] sm:px-8 sm:pb-4 sm:pt-[18px]">
+        <Logo site={site} lang={lang} height={60} mobileHeight={38} />
       </Link>
-      <div className="px-5 pt-6 sm:px-10 sm:pt-10">
+      <div className="px-4 pt-4 sm:px-10 sm:pt-10">
         <NavLinks
           items={navItems(lang, t)}
           tone="light"
@@ -62,9 +64,9 @@ export function StickyHeader({ site, lang, t }) {
 export function TopBar({ site, lang, t, compact = false }) {
   return (
     <header className="relative border-b border-[#E6E2D8] bg-white">
-      <div className={`mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-[5%] ${compact ? "py-2" : "py-3.5"}`}>
+      <div className={`mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 sm:px-[5%] ${compact ? "py-1.5 sm:py-2" : "py-2.5 sm:py-3.5"}`}>
         <Link href={`/${lang}`} aria-label={t.meta.siteName} className="block">
-          <Logo site={site} lang={lang} height={compact ? 40 : 48} />
+          <Logo site={site} lang={lang} height={compact ? 40 : 48} mobileHeight={compact ? 30 : 34} />
         </Link>
         <NavLinks
           items={navItems(lang, t)}

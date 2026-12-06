@@ -60,7 +60,7 @@ export function NavLinks({ items, menuLabel, closeLabel, navLabel, tone = "light
           aria-expanded={open}
           aria-label={open ? closeLabel : menuLabel}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-11 w-11 place-items-center rounded-full border-2 border-current"
+          className="grid h-10 w-10 place-items-center rounded-full border-2 border-current sm:h-11 sm:w-11"
         >
           {open ? <FiX size={22} /> : <FiMenu size={22} />}
         </button>
@@ -72,7 +72,7 @@ export function NavLinks({ items, menuLabel, closeLabel, navLabel, tone = "light
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="absolute inset-x-4 top-[88px] z-30 flex flex-col gap-1 rounded-3xl bg-cream p-5 text-[17px] font-semibold text-forest-deep shadow-xl"
+              className="absolute inset-x-3 top-[calc(100%+8px)] z-30 max-h-[calc(100svh-96px)] overflow-y-auto flex flex-col gap-1 rounded-3xl bg-cream p-5 text-[17px] font-semibold text-forest-deep shadow-xl"
             >
               {items.map((n) => (
                 <Link key={n.href} href={n.href} className="rounded-xl px-3 py-2.5 hover:bg-pale">
