@@ -22,7 +22,7 @@ function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
   return (
     <div
       ref={ref}
-      className={`relative h-[580px] cursor-pointer overflow-hidden rounded-[26px] bg-forest transition-[flex-grow] duration-[350ms] ease-in-out ${on ? "min-w-full sm:min-w-[420px]" : "min-w-[96px] sm:min-w-[110px]"}`}
+      className={`relative h-[580px] cursor-pointer overflow-hidden rounded-[26px] bg-forest transition-[flex-grow] duration-[350ms] ease-in-out ${on ? "min-w-full sm:min-w-[420px]" : "min-w-[132px] sm:min-w-[150px]"}`}
       style={{ flex: `${on ? 3.4 : 1} 1 0` }}
       onMouseEnter={onHover}
     >
@@ -34,14 +34,14 @@ function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
       </div>
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-[30px] text-center font-heading text-[22px] font-bold text-white ${on ? "max-sm:hidden" : ""}`}
+        className={`pointer-events-none absolute bottom-[26px] px-2 text-center font-heading text-[17px] font-bold leading-[1.45] text-white [overflow-wrap:anywhere] sm:bottom-[30px] sm:px-3 sm:text-[22px] ${on ? "max-sm:hidden" : ""}`}
         style={{ insetInlineStart: on ? "48%" : 0, insetInlineEnd: 0, transition: "inset-inline-start .35s ease" }}
       >
         {name}
       </div>
       <AnimatePresence>
         {on && (
-          <PanelSlide className="absolute bottom-0 start-0 top-0 flex w-[68%] flex-col justify-end gap-3 overflow-y-auto bg-sage px-5 py-7 text-forest-deep sm:w-[48%] sm:gap-4 sm:px-7 sm:py-9">
+          <PanelSlide className="absolute bottom-0 start-0 top-0 flex w-[78%] flex-col justify-end gap-3 overflow-y-auto bg-sage px-5 py-7 text-forest-deep sm:w-[48%] sm:gap-4 sm:px-7 sm:py-9">
             <div className="font-heading text-[24px] font-bold leading-[1.4] sm:text-[28px] sm:leading-[1.3]">{name}</div>
             <p className="m-0 text-[15px] leading-[1.85] sm:text-base">{pick(crop.desc, lang)}</p>
             <a
