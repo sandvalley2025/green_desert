@@ -40,6 +40,7 @@ export async function processImage(buffer, originalName = "") {
   const uniq = [...new Set(targets)].sort((a, b) => a - b);
 
   const files = [];
+  try {
   for (const w of uniq) {
     const out = await sharp(rotated).resize({ width: w, withoutEnlargement: true }).webp({ quality: 80, effort: 4 }).toBuffer({ resolveWithObject: true });
     const key = `${dir.split(path.sep).join("/")}/${id}-${w}.webp`;
@@ -57,6 +58,10 @@ export async function processImage(buffer, originalName = "") {
     blur: `data:image/webp;base64,${blurBuf.toString("base64")}`,
     files,
   };
+  } catch (e) {
+    await removeFiles(files); // no half-written variants left behind
+    throw e;
+  }
 }
 
 export async function removeFiles(files = []) {

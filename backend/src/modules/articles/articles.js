@@ -61,7 +61,8 @@ const createSchema = z.object({
 });
 
 async function uniqueSlug(base, ignoreId) {
-  let slug = base || "article";
+  base = base || "article";
+  let slug = base;
   let n = 1;
   while (await Article.exists({ slug, ...(ignoreId ? { _id: { $ne: ignoreId } } : {}) })) slug = `${base}-${++n}`;
   return slug;

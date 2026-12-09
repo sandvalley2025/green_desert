@@ -35,12 +35,16 @@ export const upload = asyncHandler(async (req, res) => {
   } catch {
     /* ignore */
   }
-  const created = [];
-  for (const f of files) {
-    const data = await processImage(f.buffer, f.originalname);
-    const doc = await Media.create({ ...data, alt: { ar: alt.ar || "", en: alt.en || "" } });
-    created.push(doc);
+  // process every file first; if one is bad, nothing from this request is kept
+  const processed = [];
+  try {
+    for (const f of files) processed.push(await processImage(f.buffer, f.originalname));
+  } catch (e) {
+    await Promise.all(processed.map((p) => removeFiles(p.files)));
+    throw e;
   }
+  const created = [];
+  for (const data of processed) created.push(await Media.create({ ...data, alt: { ar: alt.ar || "", en: alt.en || "" } }));
   res.status(201).json({ items: created });
 });
 

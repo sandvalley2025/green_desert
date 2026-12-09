@@ -7,9 +7,9 @@ import { encrypt, decrypt } from "../../utils/crypto.js";
 import { revalidateFrontend } from "../../utils/revalidate.js";
 import { sendMail } from "../../utils/mailer.js";
 import { getTelegramConfig, renderTemplate, sendTelegram, telegramChats, telegramMe } from "../../utils/telegram.js";
-import { zL, zMedia } from "../../utils/schemas.js";
+import { zL, zMedia, zHttpUrl } from "../../utils/schemas.js";
 
-const url = z.union([z.literal(""), z.string().trim().url().max(300)]);
+const url = z.union([z.literal(""), zHttpUrl(300)]);
 const str = (n = 200) => z.string().trim().max(n);
 
 export const sectionSchemas = {

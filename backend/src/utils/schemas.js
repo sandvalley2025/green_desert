@@ -11,6 +11,7 @@ export const mediaRef = () => ({ type: mongoose.Schema.Types.ObjectId, ref: "Med
 
 /* ---------- zod helpers ---------- */
 const oid = /^[a-f\d]{24}$/i;
+export const zHttpUrl = (max = 300) => z.string().trim().max(max).url().refine((u) => /^https?:\/\//i.test(u), "Must start with http:// or https://");
 export const zId = z.string().regex(oid, "Invalid id");
 export const zMedia = z.union([zId, z.literal(""), z.null()]).transform((v) => (v ? v : null));
 export const zL = (max = 2000) => z.object({ ar: z.string().trim().max(max).optional(), en: z.string().trim().max(max).optional() });

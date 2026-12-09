@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { z } from "zod";
-import { mediaRef, zMedia, zOrder } from "../../utils/schemas.js";
+import { mediaRef, zMedia, zOrder, zHttpUrl } from "../../utils/schemas.js";
 import { crudRouter } from "../../utils/crud.js";
 
 const schema = new mongoose.Schema(
@@ -20,7 +20,7 @@ const createSchema = z.object({
   name: z.string().trim().min(1).max(120),
   logo: zMedia.optional(),
   logoHeight: z.number().int().min(24).max(240).optional(),
-  url: z.union([z.literal(""), z.string().trim().url().max(300)]).optional(),
+  url: z.union([z.literal(""), zHttpUrl(300)]).optional(),
   order: zOrder.optional(),
   published: z.boolean().optional(),
 });

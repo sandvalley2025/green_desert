@@ -79,9 +79,9 @@ async function deliver(msg) {
     try {
       const cfg = await getTelegramConfig();
       const vars = Object.fromEntries(
-        Object.entries({ name: msg.name, phone: msg.phone, email: msg.email, subject: msg.subject, message: msg.message, date: when, lang: msg.lang }).map(([k, v]) => [k, esc(v)]),
+        Object.entries({ name: msg.name, phone: msg.phone, email: msg.email, subject: msg.subject, message: String(msg.message).slice(0, 2500), date: when, lang: msg.lang }).map(([k, v]) => [k, esc(v)]),
       );
-      await sendTelegram(renderTemplate(tg.template, vars).slice(0, 4000), cfg);
+      await sendTelegram(renderTemplate(tg.template, vars), cfg);
       msg.telegramDelivery = { status: "sent", error: "", at: new Date() };
     } catch (e) {
       msg.telegramDelivery = { status: "failed", error: String(e.message).slice(0, 300), at: new Date() };

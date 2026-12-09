@@ -13,18 +13,23 @@ import { pick, tpl } from "@/lib/helpers";
 function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
   const name = pick(crop.name, lang);
   const ref = useRef(null);
-  const first = useRef(true);
-  // small screens: the open card is as wide as the strip; bring it fully into view when it opens
+  const prevOn = useRef(on);
+  // wherever the strip overflows: scroll the strip (never the page) so the opened card is fully in view
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (on) ref.current?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+    const opened = on && !prevOn.current;
+    prevOn.current = on;
+    const el = ref.current, strip = el?.parentElement;
+    if (!opened || !strip) return;
+    const c = el.getBoundingClientRect(), r = strip.getBoundingClientRect();
+    const dx = c.left < r.left ? c.left - r.left : c.right > r.right ? c.right - r.right : 0;
+    if (dx) strip.scrollBy({ left: dx, behavior: "smooth" });
   }, [on]);
   return (
     <div
       ref={ref}
       className={`relative h-[580px] cursor-pointer overflow-hidden rounded-[26px] bg-forest transition-[flex-grow] duration-[350ms] ease-in-out ${on ? "min-w-full sm:min-w-[420px]" : "min-w-[132px] sm:min-w-[150px]"}`}
       style={{ flex: `${on ? 3.4 : 1} 1 0` }}
-      onMouseEnter={onHover}
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover()}
     >
       <Img media={crop.image} lang={lang} alt="" sizes="(min-width:1024px) 40vw, 420px" />
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_55%,rgba(0,0,0,.55)_100%)]" />
@@ -59,16 +64,17 @@ function CropCard({ crop, on, lang, t, content, onPick, onHover }) {
 }
 
 export default function CropsVarieties({ crops, varieties, content, lang, t }) {
-  const [active, setActive] = useState(crops[0]?.key);
+  const [picked, setActive] = useState(crops[0]?.key);
 
   // footer crop links dispatch this event
   useEffect(() => {
-    const on = (e) => setActive(e.detail);
+    const on = (e) => { if (typeof e.detail === "string") setActive(e.detail); };
     window.addEventListener("gd:crop", on);
     return () => window.removeEventListener("gd:crop", on);
   }, []);
 
   const cropByKey = useMemo(() => Object.fromEntries(crops.map((c) => [c.key, c])), [crops]);
+  const active = cropByKey[picked] ? picked : crops[0]?.key;
   const shown = varieties.filter((v) => v.crop?.key === active);
   const title = tpl(t.variety.listTitle, { name: pick(cropByKey[active]?.name, lang) });
   const allHref = `/${lang}/varieties`;

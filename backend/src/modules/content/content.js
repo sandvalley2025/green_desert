@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { z } from "zod";
 import { Router } from "express";
-import { L, LocalizedSchema, mediaRef, zL, zMedia } from "../../utils/schemas.js";
+import { L, LocalizedSchema, mediaRef, zL, zMedia, zHttpUrl } from "../../utils/schemas.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { requireAuth } from "../../middleware/auth.js";
 import { revalidateFrontend } from "../../utils/revalidate.js";
@@ -63,7 +63,7 @@ const sections = {
   news: z.object({ title: zL(160), allButton: zL(80) }).partial(),
   blog: z.object({ title: zL(160), text: zL(600) }).partial(),
   contact: z.object({ title: zL(160), text: zL(600) }).partial(),
-  footer: z.object({ tagline: zL(160), copyright: zL(200), copyrightUrl: z.union([z.literal(""), z.string().trim().url().max(300)]) }).partial(),
+  footer: z.object({ tagline: zL(160), copyright: zL(200), copyrightUrl: z.union([z.literal(""), zHttpUrl(300)]) }).partial(),
   seo: z
     .object({
       home: z.object({ title: zL(120), description: zL(320) }).partial(),

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { z } from "zod";
-import { L, zL, zLReq, zOrder, zPhone } from "../../utils/schemas.js";
+import { L, zL, zLReq, zOrder, zPhone, zHttpUrl } from "../../utils/schemas.js";
 import { crudRouter } from "../../utils/crud.js";
 
 const schema = new mongoose.Schema(
@@ -22,7 +22,7 @@ const createSchema = z.object({
   main: z.boolean().optional(),
   address: zL(300).optional(),
   phones: z.array(zPhone).max(6).optional(),
-  mapUrl: z.union([z.literal(""), z.string().trim().url().max(500)]).optional(),
+  mapUrl: z.union([z.literal(""), zHttpUrl(500)]).optional(),
   order: zOrder.optional(),
   published: z.boolean().optional(),
 });

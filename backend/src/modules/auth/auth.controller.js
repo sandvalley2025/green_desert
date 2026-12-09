@@ -123,17 +123,16 @@ export const forgotPassword = asyncHandler(async (req, res) => {
     admin.resetExpires = new Date(Date.now() + 30 * 60000);
     await admin.save();
     const link = `${env.clientUrl}/dashboard/reset-password?token=${token}`;
-    try {
-      await sendMail({
+    // not awaited: the response time must not reveal whether the email exists
+    sendMail({
         to: admin.email,
         subject: "Reset your Green Desert dashboard password",
         text: `Use this link to reset your password (valid for 30 minutes):\n${link}\n\nIf you did not request this, ignore this email.`,
         html: `<p>Use this link to reset your password (valid for 30 minutes):</p><p><a href="${link}">${link}</a></p><p>If you did not request this, ignore this email.</p>`,
+      }).catch((e) => {
+        console.warn("[auth] reset email failed:", e.message);
+        if (!env.isProd) console.warn("[auth] DEV reset link:", link);
       });
-    } catch (e) {
-      console.warn("[auth] reset email failed:", e.message);
-      if (!env.isProd) console.warn("[auth] DEV reset link:", link);
-    }
   }
   // Same answer either way so registered emails can't be discovered.
   res.json({ ok: true });
