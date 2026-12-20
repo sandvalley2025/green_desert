@@ -16,7 +16,9 @@ const SOCIALS = [
   ["tiktok", FaTiktok, "TikTok"],
 ];
 
-const waLink = (v) => (/^https?:/.test(v) ? v : `https://wa.me/${String(v).replace(/\D/g, "")}`);
+const COPYRIGHT_URL = "https://oneto-one.com";
+
+const waLink =(v) => (/^https?:/.test(v) ? v : `https://wa.me/${String(v).replace(/\D/g, "")}`);
 
 /** Standalone "send us a message" section with the contact form. */
 export function MessageSection({ lang, t }) {
@@ -124,12 +126,13 @@ export function Footer({ site, lang, t }) {
           </div>
         </div>
 
-        {/* bottom strip: copyright, centered and linked (Dashboard → Home page → Footer) */}
+        {/* bottom strip: centered copyright. Text from Dashboard → Home page → Footer; the link is fixed. */}
         {copyright && (
           <div className="border-t border-[#38562F] px-2 pt-[22px] sm:px-14 text-center text-[13.5px]">
             <a
-              href={c.footer?.copyrightUrl || `/${lang}`}
-              {...(c.footer?.copyrightUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={COPYRIGHT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="no-underline underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               <span aria-hidden="true">© </span>

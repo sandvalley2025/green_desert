@@ -338,8 +338,6 @@ export const AR = {
   "Tagline": "الشعار النصي",
   "Copyright line": "سطر الحقوق",
   "Shown centered at the very bottom, after ©": "يظهر في المنتصف أسفل الصفحة تمامًا بعد ©",
-  "Copyright link (optional)": "رابط حقوق النشر (اختياري)",
-  "Opens in a new tab. Leave empty to link to the home page.": "يفتح في علامة تبويب جديدة. اتركه فارغًا ليفتح الصفحة الرئيسية.",
   "Text": "النص",
   "Search engine & sharing": "محركات البحث والمشاركة",
   "Title and description for the home and blog pages (per language).": "العنوان والوصف للصفحة الرئيسية وصفحة المدونة (لكل لغة).",

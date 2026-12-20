@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { z } from "zod";
 import { Router } from "express";
-import { L, LocalizedSchema, mediaRef, zL, zMedia, zHttpUrl } from "../../utils/schemas.js";
+import { L, LocalizedSchema, mediaRef, zL, zMedia } from "../../utils/schemas.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { requireAuth } from "../../middleware/auth.js";
 import { revalidateFrontend } from "../../utils/revalidate.js";
@@ -28,7 +28,7 @@ const schema = new mongoose.Schema(
     news: { title: L(), allButton: L() },
     blog: { title: L(), text: L() },
     contact: { title: L(), text: L() },
-    footer: { tagline: L(), copyright: L(), copyrightUrl: { type: String, default: "" } }, // copyrightUrl: optional link for the copyright line
+    footer: { tagline: L(), copyright: L() },
     seo: { home: pageSeo(), blog: pageSeo() },
   },
   { timestamps: true, minimize: false },
@@ -63,7 +63,7 @@ const sections = {
   news: z.object({ title: zL(160), allButton: zL(80) }).partial(),
   blog: z.object({ title: zL(160), text: zL(600) }).partial(),
   contact: z.object({ title: zL(160), text: zL(600) }).partial(),
-  footer: z.object({ tagline: zL(160), copyright: zL(200), copyrightUrl: z.union([z.literal(""), zHttpUrl(300)]) }).partial(),
+  footer: z.object({ tagline: zL(160), copyright: zL(200) }).partial(),
   seo: z
     .object({
       home: z.object({ title: zL(120), description: zL(320) }).partial(),

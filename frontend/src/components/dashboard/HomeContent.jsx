@@ -59,7 +59,7 @@ const textSections = [
   { section: "news", title: "News carousel", fields: [L("title", "Title", { max: 160 }), L("allButton", "“All articles” button", { max: 80 })] },
   { section: "blog", title: "Blog page header", fields: [L("title", "Title", { max: 160 }), L("text", "Text", { multiline: true, rows: 2, max: 600 })] },
   { section: "contact", title: "Contact section", fields: [L("title", "Title", { max: 160 }), L("text", "Text", { multiline: true, rows: 2, max: 600 })] },
-  { section: "footer", title: "Footer", fields: [L("tagline", "Tagline", { max: 160 }), L("copyright", "Copyright line", { max: 200, hint: "Shown centered at the very bottom, after ©" }), { name: "copyrightUrl", type: "url", label: "Copyright link (optional)", placeholder: "https://", max: 300, hint: "Opens in a new tab. Leave empty to link to the home page." }] },
+  { section: "footer", title: "Footer", fields: [L("tagline", "Tagline", { max: 160 }), L("copyright", "Copyright line", { max: 200, hint: "Shown centered at the very bottom, after ©" })] },
 ];
 
 const seoFields = [
