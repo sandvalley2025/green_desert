@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp, FaXTwitter, FaLinkedinIn, FaTiktok } from "react-icons/fa6";
 import Img from "./Img";
 import ContactForm from "./ContactForm";
+import CopyText from "./CopyText";
 import { CropLink } from "./Nav";
 import { Logo } from "./Header";
 import { Reveal } from "./motion";
@@ -49,25 +50,16 @@ export function ContactSection({ site, lang }) {
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-1.5">
           <h2 className="m-0 font-heading text-[clamp(22px,2.2vw,30px)] font-bold leading-[1.4]">{pick(c.title, lang)}</h2>
           <p className="m-0 text-[17px]">{pick(c.text, lang)}</p>
-          {(g.phones?.length > 0 || g.social?.whatsapp) && (
-            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-[17px] font-semibold tabular-nums">
-              {(g.phones || []).map((p) => (
-                <a key={p} href={`tel:${p.replace(/\s+/g, "")}`} className="no-underline hover:underline">
-                  <bdi dir="ltr">{p}</bdi>
-                </a>
-              ))}
-              {g.social?.whatsapp && (
-                <a href={waLink(g.social.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink-green px-5 py-2 text-[15px] font-semibold text-white no-underline">
-                  <FaWhatsapp aria-hidden="true" /> WhatsApp
-                </a>
-              )}
+          {g.social?.whatsapp && (
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <a href={waLink(g.social.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink-green px-5 py-2 text-[15px] font-semibold text-white no-underline">
+                <FaWhatsapp aria-hidden="true" /> WhatsApp
+              </a>
             </div>
           )}
         </div>
         {email && (
-          <a href={`mailto:${email}`} dir="ltr" className="max-w-full rounded-full bg-white px-5 py-3 text-base sm:px-[26px] sm:text-[19px] font-semibold text-ink-green no-underline [overflow-wrap:anywhere]">
-            {email}
-          </a>
+          <CopyText value={email} lang={lang} className="max-w-full rounded-full bg-white px-5 py-3 text-center text-base sm:px-[26px] sm:text-[19px] font-semibold text-ink-green [overflow-wrap:anywhere]" />
         )}
       </Reveal>
     </section>
@@ -117,10 +109,10 @@ export function Footer({ site, lang, t }) {
           <div className="flex min-w-0 flex-[1_1_min(220px,100%)] flex-col gap-[7px] text-[15px] [overflow-wrap:anywhere]">
             <div className="mb-1.5 font-heading text-[17px] font-bold text-white">{t.footer.contact}</div>
             {(g.emails || []).map((e) => (
-              <a key={e} href={`mailto:${e}`} className={link}><bdi dir="ltr">{e}</bdi></a>
+              <span key={e} className="select-all"><bdi dir="ltr">{e}</bdi></span>
             ))}
             {(g.phones || []).map((p) => (
-              <a key={p} href={`tel:${p.replace(/\s+/g, "")}`} className={`${link} tabular-nums`}><bdi dir="ltr">{p}</bdi></a>
+              <span key={p} className="select-all tabular-nums"><bdi dir="ltr">{p}</bdi></span>
             ))}
             {pick(g.address, lang) && <div className="mt-1">{pick(g.address, lang)}</div>}
           </div>
