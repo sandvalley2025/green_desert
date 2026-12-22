@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTexts } from "@/components/dashboard/SectionPages";
 import ResourcePage, { RowThumb } from "@/components/dashboard/ResourcePage";
 import { Badge } from "@/components/dashboard/ui";
 import { pick } from "@/lib/helpers";
@@ -19,6 +20,7 @@ export default function CropsPage() {
   return (
     <ResourcePage
       resource="crops"
+      intro={<SectionTexts section="crops" />}
       title="Crops"
       subtitle="The cards in the “Our varieties” accordion on the home page."
       singular="Crop"

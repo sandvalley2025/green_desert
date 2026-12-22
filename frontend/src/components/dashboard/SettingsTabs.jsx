@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { FiAlertCircle, FiCheckCircle, FiChevronDown, FiGlobe, FiMail, FiPlus, FiSave, FiSearch, FiSend, FiShare2 } from "react-icons/fi";
+import { FiAlertCircle, FiCheckCircle, FiChevronDown, FiMail, FiPlus, FiSave, FiSearch, FiSend, FiShare2 } from "react-icons/fi";
 import { api, ApiError } from "@/lib/dash/api";
 import { emptyFor, payloadFor } from "@/lib/dash/utils";
 import { FormFields, useFormState } from "./forms";
@@ -21,6 +21,15 @@ export function SectionForm(props) {
   const { settings, section, fields, map, title, description, icon: Icon } = props;
   const t = useT();
   const [bump, setBump] = useState(0);
+  if (!settings && props.loadError) {
+    return (
+      <Card className="flex flex-col items-center gap-3 p-6 text-center">
+        <h2 className="m-0 font-heading text-lg font-bold text-forest-deep">{t(title)}</h2>
+        <p role="alert" className="m-0 text-[13.5px] text-red-700">{t(props.loadError.message)}</p>
+        <Button variant="outline" size="sm" onClick={() => props.onRetry()}>{t("Retry")}</Button>
+      </Card>
+    );
+  }
   if (!settings) {
     return (
       <Card className="p-5 sm:p-7">
@@ -100,12 +109,15 @@ const ResultNote = ({ r }) =>
     </p>
   ) : null;
 
-/* ---------------------------------------------------------------- General */
-const generalFields = [
+/* ------------------------------- general settings (used by SectionPages) */
+export const identityFields = [
   { name: "siteName", type: "localized", label: "Site name", max: 120 },
   { name: "tagline", type: "localized", label: "Tagline", max: 300 },
   { name: "logo", type: "image", label: "Logo", hint: "Shown in the header and footer. Transparent or light background works best.", contain: true },
   { name: "favicon", type: "image", label: "Favicon", hint: "Square image, at least 64×64", aspect: "aspect-square", contain: true },
+];
+
+export const footerContactFields = [
   { name: "phones", type: "strings", label: "Phone numbers", inputType: "tel", dir: "ltr", addLabel: "Add phone" },
   { name: "emails", type: "strings", label: "Public email addresses", inputType: "email", dir: "ltr", addLabel: "Add email" },
   { name: "address", type: "localized", label: "Address line (footer)", max: 300 },
@@ -121,10 +133,6 @@ const generalFields = [
     ], cols: 2,
   },
 ];
-
-export function GeneralTab({ settings }) {
-  return <SectionForm section="general" fields={generalFields} title="General information" description="Name, logo, contact details and social links shown across the website." icon={FiGlobe} settings={settings} />;
-}
 
 /* -------------------------------------------------------------------- SEO */
 const seoFields = [

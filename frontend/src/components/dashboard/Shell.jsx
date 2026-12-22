@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useIsFetching, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  FiBriefcase, FiExternalLink, FiFileText, FiGrid, FiHome, FiImage, FiLayers, FiLogOut, FiMail, FiMapPin, FiMenu, FiPackage, FiSettings, FiUser, FiX,
+  FiAward, FiBarChart2, FiBookOpen, FiBriefcase, FiExternalLink, FiFileText, FiGlobe, FiGrid, FiHome, FiImage, FiLayers, FiLayout, FiLogOut, FiMail,
+  FiMapPin, FiMenu, FiPackage, FiPhone, FiRss, FiSearch, FiSettings, FiUser, FiX,
 } from "react-icons/fi";
 import { api } from "@/lib/dash/api";
 import { PREFETCH, fetchList, listKey } from "@/lib/dash/queries";
@@ -14,17 +15,41 @@ import { AuthProvider, useAuth, useLang, useT } from "./Providers";
 import { ConfirmProvider, cx } from "./ui";
 import LoaderScreen, { LOADER_FADE_MS } from "@/components/site/LoaderScreen";
 
+// Grouped by website page; the "Home page" entries follow the order of the sections on the site.
 const NAV = [
-  { href: "/dashboard", label: "Overview", icon: FiGrid, exact: true },
-  { href: "/dashboard/home", label: "Home page", icon: FiHome },
-  { href: "/dashboard/crops", label: "Crops", icon: FiLayers },
-  { href: "/dashboard/varieties", label: "Varieties", icon: FiPackage },
-  { href: "/dashboard/partners", label: "Partners", icon: FiBriefcase },
-  { href: "/dashboard/branches", label: "Branches", icon: FiMapPin },
-  { href: "/dashboard/articles", label: "Articles", icon: FiFileText },
-  { href: "/dashboard/media", label: "Media library", icon: FiImage },
-  { href: "/dashboard/messages", label: "Messages", icon: FiMail, badge: true },
-  { href: "/dashboard/settings", label: "Settings", icon: FiSettings },
+  { items: [{ href: "/dashboard", label: "Overview", icon: FiGrid, exact: true }] },
+  {
+    title: "Home page",
+    items: [
+      { href: "/dashboard/home", label: "Hero", icon: FiHome, exact: true },
+      { href: "/dashboard/home/intro", label: "Intro & numbers", icon: FiBarChart2 },
+      { href: "/dashboard/home/mission", label: "Mission", icon: FiAward },
+      { href: "/dashboard/crops", label: "Crops", icon: FiLayers },
+      { href: "/dashboard/varieties", label: "Varieties", icon: FiPackage },
+      { href: "/dashboard/partners", label: "Partners", icon: FiBriefcase },
+      { href: "/dashboard/branches", label: "Branches", icon: FiMapPin },
+      { href: "/dashboard/home/news", label: "News", icon: FiRss },
+      { href: "/dashboard/home/contact", label: "Contact strip", icon: FiPhone },
+      { href: "/dashboard/home/footer", label: "Footer", icon: FiLayout },
+      { href: "/dashboard/home/seo", label: "Home SEO", icon: FiSearch },
+    ],
+  },
+  {
+    title: "Blog",
+    items: [
+      { href: "/dashboard/blog", label: "Blog page", icon: FiBookOpen },
+      { href: "/dashboard/articles", label: "Articles", icon: FiFileText },
+    ],
+  },
+  {
+    title: "Website",
+    items: [
+      { href: "/dashboard/identity", label: "Site identity", icon: FiGlobe },
+      { href: "/dashboard/media", label: "Media library", icon: FiImage },
+      { href: "/dashboard/messages", label: "Messages", icon: FiMail, badge: true },
+      { href: "/dashboard/settings", label: "Settings", icon: FiSettings },
+    ],
+  },
 ];
 
 function Brand() {
@@ -51,6 +76,13 @@ function SideNav({ onNavigate }) {
     staleTime: 30_000,
   });
 
+  const isActive = (n) => pathname === n.href || (!n.exact && pathname.startsWith(n.href + "/"));
+  // the list is long: keep the current entry in view after a reload or a link from elsewhere
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
+
   const warm = (href) => {
     router.prefetch(href);
     const p = PREFETCH[href];
@@ -58,30 +90,35 @@ function SideNav({ onNavigate }) {
   };
 
   return (
-    <nav aria-label={t("Dashboard")} className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-4">
-      {NAV.map((n) => {
-        const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
-        const count = n.badge ? unread.data?.unread : 0;
-        return (
-          <Link
-            key={n.href}
-            href={n.href}
-            onMouseEnter={() => warm(n.href)}
-            onFocus={() => warm(n.href)}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className={cx(
-              "relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14.5px] font-semibold no-underline transition-colors",
-              active ? "text-white" : "text-[#C7D6B8] hover:bg-white/5 hover:text-white",
-            )}
-          >
-            {active && <motion.span layoutId="side-active" className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-leaf/40" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
-            <n.icon size={18} className={cx("relative", active && "text-leaf")} aria-hidden="true" />
-            <span className="relative flex-1">{t(n.label)}</span>
-            {count > 0 && <span className="relative rounded-full bg-leaf px-2 py-0.5 text-[11.5px] font-bold text-ink-green">{count > 99 ? "99+" : count}</span>}
-          </Link>
-        );
-      })}
+    <nav ref={ref} aria-label={t("Dashboard")} className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-4">
+      {NAV.map((group, gi) => (
+        <div key={group.title || gi} className="flex flex-col gap-0.5">
+          {group.title && <div className="px-3.5 pb-1 pt-4 text-[11px] font-bold uppercase text-[#9DB38A] ltr:tracking-[0.14em]">{t(group.title)}</div>}
+          {group.items.map((n) => {
+            const active = isActive(n);
+            const count = n.badge ? unread.data?.unread : 0;
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                onMouseEnter={() => warm(n.href)}
+                onFocus={() => warm(n.href)}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={cx(
+                  "relative flex items-center gap-3 rounded-xl px-3.5 py-2 text-[14.5px] font-semibold no-underline transition-colors",
+                  active ? "text-white" : "text-[#C7D6B8] hover:bg-white/5 hover:text-white",
+                )}
+              >
+                {active && <motion.span layoutId="side-active" className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-leaf/40" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
+                <n.icon size={18} className={cx("relative", active && "text-leaf")} aria-hidden="true" />
+                <span className="relative flex-1">{t(n.label)}</span>
+                {count > 0 && <span className="relative rounded-full bg-leaf px-2 py-0.5 text-[11.5px] font-bold text-ink-green">{count > 99 ? "99+" : count}</span>}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
     </nav>
   );
 }

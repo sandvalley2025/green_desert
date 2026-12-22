@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTexts } from "@/components/dashboard/SectionPages";
 import ResourcePage, { RowThumb } from "@/components/dashboard/ResourcePage";
 
 const fields = [
@@ -14,6 +15,7 @@ export default function PartnersPage() {
   return (
     <ResourcePage
       resource="partners"
+      intro={<SectionTexts section="partners" />}
       title="Partners"
       subtitle="The global companies Green Desert represents."
       singular="Partner"

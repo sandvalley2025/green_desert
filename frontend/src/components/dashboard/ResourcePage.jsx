@@ -38,12 +38,13 @@ export function RowThumb({ media, contain, fallback }) {
 /**
  * Generic CRUD page: list (search, filter, reorder, publish toggle) + modal form.
  * Props:
+ *   intro      optional node above the list (the section's headings form)
  *   resource   API path segment ("varieties")      fields   form field specs
  *   renderItem (item, {lang,t}) => { thumb, title, subtitle, badges }
  *   filter     { param, label, resource, labelOf, getValue? } → select filled from another resource (value defaults to _id)
  *   refs       { optionsKey: { resource, label(item,lang), value } } → options for `select` fields
  */
-export default function ResourcePage({ resource, title, subtitle, singular, fields, renderItem, filter, refs = {}, reorder = true, searchable = true, hasPublish = true, defaults = {}, modalSize = "lg" }) {
+export default function ResourcePage({ resource, intro, title, subtitle, singular, fields, renderItem, filter, refs = {}, reorder = true, searchable = true, hasPublish = true, defaults = {}, modalSize = "lg" }) {
   const t = useT();
   const { lang } = useLang();
   const toast = useToast();
@@ -162,6 +163,8 @@ export default function ResourcePage({ resource, title, subtitle, singular, fiel
           </Button>
         }
       />
+
+      {intro && <div className="mb-6">{intro}</div>}
 
       {(searchable || filter) && (
         <div className="mb-5 flex flex-wrap items-center gap-3">

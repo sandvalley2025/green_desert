@@ -1,5 +1,5 @@
 "use client";
-import HomeContent from "@/components/dashboard/HomeContent";
+import { HomeSection } from "@/components/dashboard/SectionPages";
 export default function Page() {
-  return <HomeContent />;
+  return <HomeSection slug="hero" />;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTexts } from "@/components/dashboard/SectionPages";
 import ResourcePage from "@/components/dashboard/ResourcePage";
 import { Badge } from "@/components/dashboard/ui";
 import { FiMapPin } from "react-icons/fi";
@@ -18,6 +19,7 @@ export default function BranchesPage() {
   return (
     <ResourcePage
       resource="branches"
+      intro={<SectionTexts section="branches" />}
       title="Branches"
       subtitle="Offices and branches shown on the home page."
       singular="Branch"

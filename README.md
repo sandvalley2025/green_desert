@@ -47,12 +47,12 @@ docker compose down                   # stop (add -v to also delete the uploads 
 - For production: put the real public URL in `SITE_URL` (root `.env`; Compose passes it to the API as `CLIENT_URL` too), set `COOKIE_SECURE=true`, put a TLS reverse proxy (Caddy/Nginx/Traefik) in front of port 3004, and allow the server's IP in MongoDB Atlas. Changing `SITE_URL` needs a rebuild.
 - `npm run seed` reads the design reference folder, which is not in the image — run it from your machine (`cd backend && npm run seed`) against the same `MONGO_URI`.
 
-## 3. After first login (Dashboard → Settings)
-1. **General** – logo, phones, emails, social links
-2. **Email** – receiver address + SMTP (Gmail: use an *App Password*), press *Send test email*
-3. **Telegram** – bot token from @BotFather, *Detect chats*, *Send test message*
-4. **Tracking pixels** – Meta Pixel ID (and optional GA4 / GTM)
-5. **SEO** – default title/description/share image
+## 3. After first login (Dashboard)
+First: **Website → Site identity** (logo, favicon, site name) and **Home page → Footer** (phones, emails, social links). Then under **Settings**:
+1. **Email** – receiver address + SMTP (Gmail: use an *App Password*), press *Send test email*
+2. **Telegram** – bot token from @BotFather, *Detect chats*, *Send test message*
+3. **Tracking pixels** – Meta Pixel ID (and optional GA4 / GTM)
+4. **SEO** – default title/description/share image
 
 ## 4. How it fits together
 - Browser → website origin only: `/api/*` and `/uploads/*` are proxied to the API by Next.js (`BACKEND_URL`), so auth cookies are first-party.
